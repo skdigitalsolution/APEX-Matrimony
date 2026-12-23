@@ -44,3 +44,4 @@
  .enquiry-editorial .reset-action { width: 100%; text-align: center; margin: 8px 0 0; }
 }
 @media (prefers-reduced-motion: reduce) { .enquiry-editorial *, .enquiry-editorial *::after { transition: none !important; } }
+.biodata-validation-summary { padding: 12px 16px 12px 30px; margin-bottom: 20px; border: 1px solid var(--color-primary); border-radius: 7px; color: var(--color-primary); font-size: 14px; }

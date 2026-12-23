@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test'
+﻿import { test, expect, type Page } from '@playwright/test'
 import { readFileSync, writeFileSync } from 'node:fs'
 import sharp from 'sharp'
 import { adultDate, biodataSchema, biodataDefaults, biodataSections, today } from '../src/data/biodata'
@@ -53,6 +53,9 @@ for (const lang of ['en', 'mr'] as const) for (const width of [390, 1440]) {
     test.setTimeout(90000)
     await page.setViewportSize({ width, height: 960 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
+    const browserErrors: string[] = []
+    page.on('pageerror', error => browserErrors.push(error.message))
+    page.on('console', message => { if (message.type() === 'error') browserErrors.push(message.text()) })
     const external: string[] = []
     page.on('request', request => { if (!request.url().startsWith('http://127.0.0.1:5173') && !request.url().startsWith('data:') && !request.url().startsWith('blob:')) external.push(request.url()) })
     await page.goto('/enquiry'); await language(page, lang)
@@ -78,7 +81,7 @@ for (const lang of ['en', 'mr'] as const) for (const width of [390, 1440]) {
     await page.locator('#biodata-custody').fill('Test-only optional text; no real family information.')
     await snapshot(2); await next(page)
     await page.locator('#biodata-dob').fill('2020-01-01'); await next(page)
-    await expect(page.getByText(localized('Applicants must be adults aged 18 or over. Enter a valid date of birth.', lang))).toBeVisible()
+    await expect(page.getByText(localized('Applicants must be adults aged 18 or over. Enter a valid date of birth.', lang), { exact: true })).toBeVisible()
     await page.locator('#biodata-dob').fill('1995-01-02')
     await page.getByLabel(localized('Birth Time Unknown', lang), { exact: true }).check()
     await expect(page.locator('#biodata-birthTime')).toHaveCount(0)
@@ -116,8 +119,25 @@ for (const lang of ['en', 'mr'] as const) for (const width of [390, 1440]) {
     await language(page, lang === 'en' ? 'mr' : 'en'); await language(page, lang)
     await expect(page.locator('#biodata-acknowledgement')).toHaveValue(name)
     await expect(page.locator('.applicant-photo')).toBeVisible()
+    await page.locator('#biodata-acknowledgement').fill('Different synthetic name')
+    await next(page)
+    await expect(page.locator('#biodata-acknowledgement')).toBeFocused()
+    await expect(page.locator('#biodata-acknowledgement')).toHaveAttribute('aria-invalid', 'true')
+    await expect(page.locator('.biodata-validation-summary')).toContainText(localized('Type your full name to acknowledge the declaration.', lang))
+    await page.screenshot({path: `artifacts/review-validation-${lang}-${width}.png`})
+    await page.locator('#biodata-acknowledgement').fill('  ' + name.toLowerCase().replaceAll(' ', '   ').normalize('NFD') + '  ')
+    await page.locator('input[name="declaration"]').uncheck()
+    await next(page)
+    await expect(page.locator('input[name="declaration"]')).toBeFocused()
+    await expect(page.locator('.biodata-preview')).toHaveCount(0)
+    await page.locator('input[name="declaration"]').check()
+    const submit = page.locator('.biodata-actions button[type="submit"]')
+    await expect(submit).toBeEnabled()
+    expect(await submit.evaluate(el => getComputedStyle(el).pointerEvents)).not.toBe('none')
     await next(page)
     await expect(page.getByRole('heading', { name: localized('Complete biodata preview', lang), exact: true })).toBeVisible()
+    await page.screenshot({path: `artifacts/review-success-${lang}-${width}.png`,fullPage:true})
+    expect(browserErrors).toEqual([])
     await expect(page.locator('.biodata-preview')).toContainText(name)
     await expect(page.locator('.biodata-preview')).not.toContainText('Fictional business fixture')
     await expect(page.getByRole('button', { name: localized('WhatsApp unavailable', lang), exact: true })).toBeDisabled()
@@ -225,3 +245,4 @@ test('long PDF answers paginate within the page bounds', async ({ page }) => {
   })
   await (await download).saveAs('artifacts/apex-biodata-long-text-test-only.pdf')
 })
+

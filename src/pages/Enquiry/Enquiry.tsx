@@ -30,16 +30,49 @@ export default function Enquiry() {
   const titleRef = useRef<HTMLHeadingElement>(null)
   const photoInput = useRef<HTMLInputElement>(null)
   const photoGeneration = useRef(0)
-  const { register, control, trigger, handleSubmit, reset, formState: { errors } } = useForm<BiodataValues>({ resolver: zodResolver(biodataSchema), defaultValues: biodataDefaults, shouldUnregister: false, mode: 'onTouched' })
+  const { register, control, trigger, handleSubmit, reset, getValues, setError, clearErrors, formState: { errors } } = useForm<BiodataValues>({ resolver: zodResolver(biodataSchema), defaultValues: biodataDefaults, shouldUnregister: false, mode: 'onTouched', reValidateMode: 'onChange' })
   const values = { ...biodataDefaults, ...useWatch({ control }) } as BiodataValues
   usePageMeta(enquiryPageContent.meta)
   const focusHeading = () => requestAnimationFrame(() => titleRef.current?.focus())
+  const [validationIssues, setValidationIssues] = useState<{ field: string; message: string }[]>([])
+  function focusInvalid(field: string) {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const input = document.querySelector<HTMLElement>(`[name="${field}"]`)
+      input?.focus({ preventScroll: true })
+      input?.scrollIntoView({ block: 'center', behavior: reduced ? 'instant' : 'smooth' })
+    }))
+  }
   async function next() {
+    setValidationIssues([])
+    if (step === 6) {
+      const result = biodataSchema.safeParse(getValues())
+      if (!result.success) {
+        clearErrors()
+        const issues = result.error.issues.map(issue => ({ field: String(issue.path[0]), message: issue.message }))
+        issues.forEach(issue => setError(issue.field, { type: 'validation', message: issue.message }))
+        setValidationIssues(issues)
+        const first = issues[0].field
+        const invalidStep = biodataFields.findIndex(fields => fields.some(field => field.name === first))
+        setStep(invalidStep < 0 ? 6 : invalidStep)
+        focusInvalid(first)
+        return
+      }
+      clearErrors()
+      setReview(true)
+      focusHeading()
+      return
+    }
     const names = biodataFields[step].filter(field => !field.when || field.when(values)).map(field => field.name)
-    if (step === 6) names.push('declaration')
-    if (!await trigger(names, { shouldFocus: true })) return
-    if (step < 6) setStep(step + 1)
-    else setReview(true)
+    if (!await trigger(names, { shouldFocus: true })) {
+      const result = biodataSchema.safeParse(getValues())
+      if (!result.success) {
+        const issues = result.error.issues.filter(issue => names.includes(String(issue.path[0]))).map(issue => ({ field: String(issue.path[0]), message: issue.message }))
+        setValidationIssues(issues)
+        if (issues[0]) focusInvalid(issues[0].field)
+      }
+      return
+    }
+    setStep(step + 1)
     focusHeading()
   }
   async function choosePhoto(file?: File) {
@@ -81,10 +114,11 @@ export default function Enquiry() {
   const whatsapp = whatsappUrl(clientConfig.whatsapp, t('Hello Apex Bhagya, I would like to discuss a matrimonial enquiry. I will attach my biodata PDF manually.'))
   function clear() {
     photoGeneration.current++
-    reset(biodataDefaults); setPhoto(null); setPhotoError(''); setExportError(''); setReview(false); setStep(0); setResetOpen(false)
+    setValidationIssues([]); reset(biodataDefaults); setPhoto(null); setPhotoError(''); setExportError(''); setReview(false); setStep(0); setResetOpen(false)
     if (photoInput.current) photoInput.current.value = ''
     resetDialog.current?.close(); focusHeading()
   }
+  const visibleValidationIssues = validationIssues.filter(issue => errors[issue.field])
   return <>
     <header className="enquiry-banner"><h1>{t('Matrimonial Enquiry')}</h1></header>
     <section className="enquiry-editorial"><Container><div className="enquiry-layout"><aside className="enquiry-sidebar" aria-label={t('Enquiry progress')}><div className="enquiry-sidebar-photo" aria-hidden="true" /><ol>{stepTitles.map((title, index) => <li key={title} className={index < step ? 'complete' : ''} aria-current={step === index ? 'step' : undefined}><span className="enquiry-step-number">{index < step ? <Check size={17} aria-hidden="true" /> : index + 1}</span><span>{t(title)}</span></li>)}</ol></aside><motion.div className="biodata-shell" initial={reduced ? false : { opacity: .9, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={entranceTransition}>
@@ -95,6 +129,7 @@ export default function Enquiry() {
       <div className="enquiry-mobile-progress" role="progressbar" aria-label={t('Enquiry progress')} aria-valuemin={1} aria-valuemax={7} aria-valuenow={step + 1}><span style={{ width: `${(step + 1) / 7 * 100}%` }} /></div>
       <form className="biodata-form" noValidate onSubmit={event => { event.preventDefault(); void next() }} aria-label={t('Matrimonial biodata form')}>
         <div className="biodata-step-heading"><p className="eyebrow">{t('Step')} {step + 1} / 7</p><h2 ref={titleRef} tabIndex={-1}>{t(review ? 'Complete biodata preview' : stepTitles[step])}</h2></div>
+        {!review && validationIssues.length > 0 && <ul className="biodata-validation-summary" aria-live="polite" style={{ visibility: visibleValidationIssues.length ? 'visible' : 'hidden' }}>{validationIssues.map((issue, index) => <li key={index} style={{ visibility: errors[issue.field] ? 'visible' : 'hidden' }}>{t(biodataFields.flat().find(field => field.name === issue.field)?.label ?? 'Photo and declaration')}: {t(String(errors[issue.field]?.message ?? issue.message))}</li>)}</ul>}
         {!review ? <motion.div key={step} initial={reduced ? false : { opacity: 0.9, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : 0.2 }}>
           {step === 3 && <p className="mb-6 text-secondary">{t('Enter only details you already know. This website does not calculate horoscope information. You may write Unknown or Not applicable in optional text fields.')}</p>}
           {step === 6 && <div className="photo-selection"><label htmlFor="biodata-photo">{t('Photograph')} {t('(optional)')}</label><p id="photo-hint">{t('JPEG, PNG or WebP, up to 3 MB. Preview and PDF only; no upload. Maximum 6000 pixels per side.')}</p><input ref={photoInput} id="biodata-photo" className="sr-only" tabIndex={-1} type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-hint photo-error" onChange={event => void choosePhoto(event.target.files?.[0])} />{!photo && <button type="button" className="button button-outline mt-4" aria-describedby="photo-hint photo-error" onClick={() => photoInput.current?.click()}>{t('Choose photograph')}</button>}{photo && <><img className="applicant-photo" src={photo} alt={t('Selected applicant photograph')} /><div className="flex flex-wrap gap-3"><button type="button" className="button button-outline" onClick={() => photoInput.current?.click()}>{t('Replace photograph')}</button><button type="button" className="button button-outline" onClick={() => { photoGeneration.current++; setPhoto(null); setPhotoError(''); if (photoInput.current) photoInput.current.value = '' }}>{t('Remove photograph')}</button></div></>}<p id="photo-error" role={photoError ? 'alert' : undefined}>{t(photoError)}</p></div>}
@@ -102,13 +137,15 @@ export default function Enquiry() {
             {step === 2 && <label className="biodata-checkbox full"><input type="checkbox" {...register('birthTimeUnknown')} />{t('Birth Time Unknown')}</label>}
             {biodataFields[step].filter(field => !field.when || field.when(values)).map(field => {
               const id = `biodata-${field.name}`
-              const shared = { ...register(field.name), id, required: field.required, 'aria-invalid': errors[field.name] ? true as const : undefined, 'aria-describedby': errors[field.name] ? `${id}-error` : undefined }
+              const previousIssue = validationIssues.find(issue => issue.field === field.name)
+              const shared = { ...register(field.name), id, required: field.required, 'aria-invalid': errors[field.name] ? true as const : undefined, 'aria-describedby': [field.name === 'acknowledgement' ? `${id}-hint` : '', errors[field.name] ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined }
               return <div key={field.name} className={`form-field ${field.type === 'textarea' ? 'full' : ''}`}>
                 <label htmlFor={id}>{t(field.label)} <span>{t(field.required ? '(required)' : '(optional)')}</span></label>
                 {field.type === 'select' ? <select {...shared} className="form-control"><option value="">{t('Select an option')}</option>{field.options?.map(option => <option key={option} value={option}>{t(option)}</option>)}</select>
                   : field.type === 'textarea' ? <textarea {...shared} className="form-control" rows={field.max === 400 ? 2 : 3} maxLength={field.max ?? 1200} />
                   : <input {...shared} className="form-control" type={field.type ?? 'text'} maxLength={field.type === 'tel' ? 30 : 200} max={field.name === 'dob' || field.name === 'declarationDate' ? today() : undefined} autoComplete={field.name === 'fullName' ? 'name' : field.name === 'mobile' ? 'tel' : field.name === 'email' ? 'email' : 'off'} />}
-                {errors[field.name] && <p id={`${id}-error`} role="alert" className="biodata-error">{t(String(errors[field.name]?.message ?? 'Please check this field.'))}</p>}
+                {field.name === 'acknowledgement' && <p id={`${id}-hint`} className="text-sm text-secondary">{t('Full Name')}: {String(values.fullName)}</p>}
+                {(errors[field.name] || previousIssue) && <p id={`${id}-error`} role={errors[field.name] ? 'alert' : undefined} aria-hidden={!errors[field.name]} style={{ visibility: errors[field.name] ? 'visible' : 'hidden' }} className="biodata-error">{t(String(errors[field.name]?.message ?? previousIssue?.message ?? 'Please check this field.'))}</p>}
               </div>
             })}
           </div>
