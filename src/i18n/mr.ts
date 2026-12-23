@@ -1,5 +1,4 @@
-﻿export const mr: Record<string, string> = {
-  "Matrimonial Enquiry": "विवाह नोंदणी अर्ज",
+export const mr: Record<string, string> = {
   "APEX": "एपेक्स",
   "Matrimony": "मॅट्रिमोनी",
   "Apex Matrimony": "एपेक्स मॅट्रिमोनी",
@@ -150,7 +149,6 @@
   "404 — Page not found": "४०४ — पृष्ठ सापडले नाही",
   "Return to homepage": "मुखपृष्ठावर परत जा",
   "Page content will be added in a future phase.": "तुम्ही शोधत असलेले पृष्ठ उपलब्ध नाही. कृपया मुखपृष्ठावर परत जा.",
-  "Loading preview…": "पूर्वदृश्य उघडत आहे…",
   "AI-generated Maharashtrian bride and groom in a softly lit courtyard": "कृत्रिम बुद्धिमत्तेने साकारलेले मंद प्रकाशातील अंगणातले महाराष्ट्रीय वधू-वर",
   "AI-generated Maharashtrian couple in burgundy Paithani and ivory attire beneath jasmine garlands": "कृत्रिम बुद्धिमत्तेने साकारलेले जाईच्या माळांखाली पैठणी आणि पांढऱ्या पोशाखातील महाराष्ट्रीय जोडपे",
   "AI-generated Maharashtrian wedding scene with an antarpat cloth and mundavalya": "कृत्रिम बुद्धिमत्तेने साकारलेला अंतरपाट आणि मुंडावळ्यांसह महाराष्ट्रीय विवाहसोहळा",
@@ -370,7 +368,6 @@
   "A": "अ",
   "The requested page is unavailable. Return to the Apex Matrimony homepage.": "मागितलेले पृष्ठ उपलब्ध नाही. एपेक्स मॅट्रिमोनीच्या मुखपृष्ठावर परत जा.",
   "Choose photograph": "छायाचित्र निवडा",
-  "Loading enquiry form…": "चौकशी अर्ज उघडत आहे…",
   "Apex Matrimony wordmark with AI-generated wedding inspiration": "कृत्रिम बुद्धिमत्तेने साकारलेल्या विवाहप्रेरणेसह एपेक्स मॅट्रिमोनीचे नाव",
   "Design system": "दृश्य रचनेची प्रणाली",
   "Phase 02 · Development preview": "टप्पा ०२ · विकासासाठी पूर्वदृश्य",
@@ -450,6 +447,7 @@
   "Cards": "दृश्य घटक",
   "Forms": "अर्ज",
   "Layout": "मांडणी",
-  "Motion": "हालचाल"
+  "Motion": "हालचाल",
+  "Matrimonial Enquiry": "विवाह नोंदणी अर्ज",
+  "Apex Bhagya logo": "एपेक्स भाग्य लोगो"
 }
-

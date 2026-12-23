@@ -77,7 +77,7 @@ export default function Enquiry() {
     const firstStep = biodataFields.findIndex(fields => fields.some(field => invalid[field.name]))
     setReview(false); setStep(firstStep < 0 ? 6 : firstStep); focusHeading()
   })() }
-  const sections = biodataSections(values, t)
+  const sections = review ? biodataSections(values, t) : []
   const whatsapp = whatsappUrl(clientConfig.whatsapp, t('Hello Apex Matrimony, I would like to discuss a matrimonial enquiry. I will attach my biodata PDF manually.'))
   function clear() {
     photoGeneration.current++

@@ -1,5 +1,4 @@
 export const en: Record<string, string> = {
-  "Matrimonial Enquiry": "Matrimonial Enquiry",
   "APEX": "APEX",
   "Matrimony": "Matrimony",
   "Apex Matrimony": "Apex Matrimony",
@@ -150,7 +149,6 @@ export const en: Record<string, string> = {
   "404 — Page not found": "404 — Page not found",
   "Return to homepage": "Return to homepage",
   "Page content will be added in a future phase.": "Page content will be added in a future phase.",
-  "Loading preview…": "Loading preview…",
   "AI-generated Maharashtrian bride and groom in a softly lit courtyard": "AI-generated Maharashtrian bride and groom in a softly lit courtyard",
   "AI-generated Maharashtrian couple in burgundy Paithani and ivory attire beneath jasmine garlands": "AI-generated Maharashtrian couple in burgundy Paithani and ivory attire beneath jasmine garlands",
   "AI-generated Maharashtrian wedding scene with an antarpat cloth and mundavalya": "AI-generated Maharashtrian wedding scene with an antarpat cloth and mundavalya",
@@ -370,7 +368,6 @@ export const en: Record<string, string> = {
   "A": "A",
   "The requested page is unavailable. Return to the Apex Matrimony homepage.": "The requested page is unavailable. Return to the Apex Matrimony homepage.",
   "Choose photograph": "Choose photograph",
-  "Loading enquiry form…": "Loading enquiry form…",
   "Apex Matrimony wordmark with AI-generated wedding inspiration": "Apex Matrimony wordmark with AI-generated wedding inspiration",
   "Design system": "Design system",
   "Phase 02 · Development preview": "Phase 02 · Development preview",
@@ -450,5 +447,7 @@ export const en: Record<string, string> = {
   "Cards": "Cards",
   "Forms": "Forms",
   "Layout": "Layout",
-  "Motion": "Motion"
+  "Motion": "Motion",
+  "Matrimonial Enquiry": "Matrimonial Enquiry",
+  "Apex Bhagya logo": "Apex Bhagya logo"
 }

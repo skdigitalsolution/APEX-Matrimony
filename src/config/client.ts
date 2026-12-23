@@ -1,8 +1,14 @@
-﻿// null means required client information has not yet been supplied.
+// null means required client information has not yet been supplied.
 export const clientConfig = {
   businessName: 'Apex Matrimony',
   siteUrl: null as string | null, // Verified deployment origin for absolute social-sharing URLs.
-  logo: null as { src: string; alt: string } | null,
+  logo: {
+    src: 'images/brand/apex-bhagya-logo.webp',
+    lightSrc: 'images/brand/apex-bhagya-logo-light.webp',
+    alt: 'Apex Bhagya logo',
+    width: 1806,
+    height: 554,
+  } as { src: string; lightSrc?: string; alt: string; width: number; height: number } | null,
   phone: null as string | null,
   whatsapp: null as string | null, // International digits only, without + or spaces.
   email: null as string | null,

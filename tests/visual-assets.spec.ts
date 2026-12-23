@@ -64,5 +64,5 @@ test('optimized file inventory, budgets and prepared-only image separation', asy
   expect((await stat('assets-source/phase06/prepared/why-choose.webp')).size).toBeGreaterThan(0)
   const social = await sharp('public/images/social/apex-matrimony.png').metadata()
   expect([social.width, social.height]).toEqual([1200, 630])
-  expect((await readFile('public/favicon/favicon.svg', 'utf8'))).toContain('>A</text>')
+  expect((await readFile('public/favicon/favicon.svg', 'utf8'))).toContain('data:image/png;base64,')
 })

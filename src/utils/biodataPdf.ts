@@ -1,12 +1,25 @@
 import type { BiodataValues } from '../data/biodata'
 import { biodataSections } from '../data/biodata'
 import type { Language, Translate } from '../i18n/context'
+import { assetUrl } from './assetUrl'
+
+async function loadBrandLogo(): Promise<HTMLImageElement | null> {
+  try {
+    const img = new Image()
+    img.src = assetUrl('images/brand/apex-bhagya-logo.png')
+    await img.decode()
+    return img
+  } catch {
+    return null
+  }
+}
 
 // Native browser text shaping preserves Devanagari conjuncts, matras and word spacing.
 // The PDF contains rendered page images; it never sends data to a rendering service.
 export async function downloadBiodata(values: BiodataValues, photo: string | null, language: Language, t: Translate) {
-  const { jsPDF } = await import('jspdf')
-  await Promise.all([
+  const [{ jsPDF }, brandLogo] = await Promise.all([
+    import('jspdf'),
+    loadBrandLogo(),
     document.fonts.load('400 15px "Noto Sans Devanagari"', 'विवाह माहिती English'),
     document.fonts.load('500 28px "Noto Sans Devanagari"', 'एपेक्स Matrimony'),
   ])
@@ -43,6 +56,11 @@ export async function downloadBiodata(values: BiodataValues, photo: string | nul
     ctx = context; ctx.scale(scale, scale); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, width, height); ctx.textBaseline = 'top'
     pages.push({ canvas, ctx })
     ctx.font = font(28, 500); ctx.fillStyle = '#711c35'; ctx.fillText(t('Apex Matrimony'), left, 40)
+    if (brandLogo && brandLogo.naturalWidth > 0 && brandLogo.naturalHeight > 0) {
+      const logoHeight = 46
+      const logoWidth = (brandLogo.naturalWidth / brandLogo.naturalHeight) * logoHeight
+      ctx.drawImage(brandLogo, right - logoWidth, 34, logoWidth, logoHeight)
+    }
     ctx.font = font(14); ctx.fillStyle = '#71635d'
     ctx.fillText(`${t('Matrimonial biodata')} · ${t('Selected language')}: ${language === 'mr' ? 'मराठी' : 'English'}`, left, 90)
     y = 135
