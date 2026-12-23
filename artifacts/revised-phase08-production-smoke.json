@@ -1,0 +1,180 @@
+{
+  "results": [
+    {
+      "path": "/",
+      "lang": "en",
+      "width": 390,
+      "status": 200
+    },
+    {
+      "path": "/about",
+      "lang": "en",
+      "width": 390,
+      "status": 200
+    },
+    {
+      "path": "/services",
+      "lang": "en",
+      "width": 390,
+      "status": 200
+    },
+    {
+      "path": "/how-it-works",
+      "lang": "en",
+      "width": 390,
+      "status": 200
+    },
+    {
+      "path": "/contact",
+      "lang": "en",
+      "width": 390,
+      "status": 200
+    },
+    {
+      "path": "/enquiry",
+      "lang": "en",
+      "width": 390,
+      "status": 200
+    },
+    {
+      "path": "/missing-page",
+      "lang": "en",
+      "width": 390,
+      "status": 200
+    },
+    {
+      "path": "/",
+      "lang": "en",
+      "width": 1440,
+      "status": 200
+    },
+    {
+      "path": "/about",
+      "lang": "en",
+      "width": 1440,
+      "status": 200
+    },
+    {
+      "path": "/services",
+      "lang": "en",
+      "width": 1440,
+      "status": 200
+    },
+    {
+      "path": "/how-it-works",
+      "lang": "en",
+      "width": 1440,
+      "status": 200
+    },
+    {
+      "path": "/contact",
+      "lang": "en",
+      "width": 1440,
+      "status": 200
+    },
+    {
+      "path": "/enquiry",
+      "lang": "en",
+      "width": 1440,
+      "status": 200
+    },
+    {
+      "path": "/missing-page",
+      "lang": "en",
+      "width": 1440,
+      "status": 200
+    },
+    {
+      "path": "/",
+      "lang": "mr",
+      "width": 390,
+      "status": 200
+    },
+    {
+      "path": "/about",
+      "lang": "mr",
+      "width": 390,
+      "status": 200
+    },
+    {
+      "path": "/services",
+      "lang": "mr",
+      "width": 390,
+      "status": 200
+    },
+    {
+      "path": "/how-it-works",
+      "lang": "mr",
+      "width": 390,
+      "status": 200
+    },
+    {
+      "path": "/contact",
+      "lang": "mr",
+      "width": 390,
+      "status": 200
+    },
+    {
+      "path": "/enquiry",
+      "lang": "mr",
+      "width": 390,
+      "status": 200
+    },
+    {
+      "path": "/missing-page",
+      "lang": "mr",
+      "width": 390,
+      "status": 200
+    },
+    {
+      "path": "/",
+      "lang": "mr",
+      "width": 1440,
+      "status": 200
+    },
+    {
+      "path": "/about",
+      "lang": "mr",
+      "width": 1440,
+      "status": 200
+    },
+    {
+      "path": "/services",
+      "lang": "mr",
+      "width": 1440,
+      "status": 200
+    },
+    {
+      "path": "/how-it-works",
+      "lang": "mr",
+      "width": 1440,
+      "status": 200
+    },
+    {
+      "path": "/contact",
+      "lang": "mr",
+      "width": 1440,
+      "status": 200
+    },
+    {
+      "path": "/enquiry",
+      "lang": "mr",
+      "width": 1440,
+      "status": 200
+    },
+    {
+      "path": "/missing-page",
+      "lang": "mr",
+      "width": 1440,
+      "status": 200
+    }
+  ],
+  "errors": [],
+  "pdfLanguages": [
+    "en",
+    "mr"
+  ],
+  "personalStorage": false,
+  "staticEnquiryEntry": true,
+  "apacheFallback": true
+}

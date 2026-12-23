@@ -1,0 +1,129 @@
+{
+  "results": [
+    {
+      "path": "/",
+      "width": 390,
+      "reducedMotion": "no-preference",
+      "status": 200
+    },
+    {
+      "path": "/about",
+      "width": 390,
+      "reducedMotion": "no-preference",
+      "status": 200
+    },
+    {
+      "path": "/services",
+      "width": 390,
+      "reducedMotion": "no-preference",
+      "status": 200
+    },
+    {
+      "path": "/how-it-works",
+      "width": 390,
+      "reducedMotion": "no-preference",
+      "status": 200
+    },
+    {
+      "path": "/contact",
+      "width": 390,
+      "reducedMotion": "no-preference",
+      "status": 200
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "reducedMotion": "reduce",
+      "status": 200
+    },
+    {
+      "path": "/about",
+      "width": 390,
+      "reducedMotion": "reduce",
+      "status": 200
+    },
+    {
+      "path": "/services",
+      "width": 390,
+      "reducedMotion": "reduce",
+      "status": 200
+    },
+    {
+      "path": "/how-it-works",
+      "width": 390,
+      "reducedMotion": "reduce",
+      "status": 200
+    },
+    {
+      "path": "/contact",
+      "width": 390,
+      "reducedMotion": "reduce",
+      "status": 200
+    },
+    {
+      "path": "/",
+      "width": 1440,
+      "reducedMotion": "no-preference",
+      "status": 200
+    },
+    {
+      "path": "/about",
+      "width": 1440,
+      "reducedMotion": "no-preference",
+      "status": 200
+    },
+    {
+      "path": "/services",
+      "width": 1440,
+      "reducedMotion": "no-preference",
+      "status": 200
+    },
+    {
+      "path": "/how-it-works",
+      "width": 1440,
+      "reducedMotion": "no-preference",
+      "status": 200
+    },
+    {
+      "path": "/contact",
+      "width": 1440,
+      "reducedMotion": "no-preference",
+      "status": 200
+    },
+    {
+      "path": "/",
+      "width": 1440,
+      "reducedMotion": "reduce",
+      "status": 200
+    },
+    {
+      "path": "/about",
+      "width": 1440,
+      "reducedMotion": "reduce",
+      "status": 200
+    },
+    {
+      "path": "/services",
+      "width": 1440,
+      "reducedMotion": "reduce",
+      "status": 200
+    },
+    {
+      "path": "/how-it-works",
+      "width": 1440,
+      "reducedMotion": "reduce",
+      "status": 200
+    },
+    {
+      "path": "/contact",
+      "width": 1440,
+      "reducedMotion": "reduce",
+      "status": 200
+    }
+  ],
+  "errors": [],
+  "unconfiguredChannelsHidden": true,
+  "formDisabled": true,
+  "noPersonalDataStored": true,
+  "apacheConfigPresent": true
+}

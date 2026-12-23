@@ -1,0 +1,109 @@
+import { z } from 'zod'
+import { indianMobile } from '../utils/enquiry'
+export type FieldDefinition = { name: string; label: string; type?: 'text' | 'tel' | 'email' | 'date' | 'time' | 'number' | 'textarea' | 'select'; required?: boolean; options?: string[]; when?: (values: Record<string, string | boolean>) => boolean; max?: number }
+export const stepTitles = ['Basic information', 'Marital status', 'Personal information', 'Horoscope details', 'Occupation and residence', 'Family and expectations', 'Photo and declaration']
+const optionalChoices = ['Unknown', 'Not applicable']
+const hasPriorMarriage = (v: Record<string, string | boolean>) => ['Divorced', 'Widowed'].includes(String(v.maritalStatus))
+export const biodataFields: FieldDefinition[][] = [
+  [
+    { name: 'fullName', label: 'Full Name', required: true },
+    { name: 'applicant', label: 'Bride or Groom', type: 'select', options: ['Bride', 'Groom'], required: true },
+    { name: 'location', label: 'Location', required: true },
+    { name: 'mobile', label: 'Mobile Number', type: 'tel', required: true },
+    { name: 'email', label: 'Email ID', type: 'email' },
+  ],
+  [
+    { name: 'maritalStatus', label: 'Marital status', type: 'select', options: ['First Marriage', 'Divorced', 'Widowed'], required: true },
+    { name: 'children', label: 'Children', type: 'select', options: ['Yes', 'No', 'Prefer not to say'], when: hasPriorMarriage },
+    { name: 'childrenCount', label: 'Number of children', type: 'number', when: v => hasPriorMarriage(v) && v.children === 'Yes' },
+    { name: 'custody', label: 'Child custody details', type: 'textarea', when: v => hasPriorMarriage(v) && v.children === 'Yes' },
+    { name: 'divorceInformation', label: 'Relevant divorce information', type: 'textarea', when: v => v.maritalStatus === 'Divorced' },
+    { name: 'deathYear', label: 'Spouse death year', type: 'number', when: v => v.maritalStatus === 'Widowed' },
+    { name: 'deathCause', label: 'Spouse death cause', when: v => v.maritalStatus === 'Widowed' },
+  ],
+  [
+    { name: 'dob', label: 'Date of Birth', type: 'date', required: true },
+    { name: 'birthTime', label: 'Birth Time', type: 'time', when: v => !v.birthTimeUnknown },
+    { name: 'birthPlace', label: 'Birth Place' },
+    { name: 'complexion', label: 'Complexion' },
+    { name: 'height', label: 'Height (cm)', type: 'number' },
+    { name: 'spectacles', label: 'Spectacles', type: 'select', options: ['Yes', 'No', ...optionalChoices] },
+    { name: 'diet', label: 'Diet', type: 'select', options: ['Vegetarian', 'Non-Vegetarian', 'Other', ...optionalChoices] },
+    { name: 'habits', label: 'Habits or addictions', type: 'textarea' },
+  ],
+  [
+    { name: 'zodiac', label: 'Zodiac Sign', type: 'select', options: ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces', ...optionalChoices] },
+    { name: 'nakshatra', label: 'Nakshatra', type: 'select', options: ['Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashira', 'Ardra', 'Punarvasu', 'Pushya', 'Ashlesha', 'Magha', 'Purva Phalguni', 'Uttara Phalguni', 'Hasta', 'Chitra', 'Swati', 'Vishakha', 'Anuradha', 'Jyeshtha', 'Mula', 'Purva Ashadha', 'Uttara Ashadha', 'Shravana', 'Dhanishta', 'Shatabhisha', 'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati', ...optionalChoices] },
+    { name: 'gotra', label: 'Gotra' }, { name: 'kuldev', label: 'Kuldev' }, { name: 'kuldevi', label: 'Kuldevi' },
+  ],
+  [
+    { name: 'occupation', label: 'Occupation type', type: 'select', options: ['Business', 'Employment', 'Other'], required: true },
+    { name: 'businessNature', label: 'Nature of business', when: v => v.occupation === 'Business' },
+    { name: 'employmentNature', label: 'Nature of employment', when: v => v.occupation === 'Employment' },
+    { name: 'designation', label: 'Designation', when: v => v.occupation === 'Employment' },
+    { name: 'income', label: 'Income details', when: v => ['Business', 'Employment'].includes(String(v.occupation)) },
+    { name: 'occupationDescription', label: 'Occupation description (two lines)', type: 'textarea', max: 400 },
+    { name: 'residence', label: 'Residence', type: 'select', options: ['Owned house', 'Rented house', 'Other', 'Prefer not to say'] },
+    { name: 'residenceInformation', label: 'Additional residence information' },
+    { name: 'residenceDescription', label: 'Residence description (two lines)', type: 'textarea', max: 400 },
+  ],
+  [
+    { name: 'parentsOccupation', label: "Parents' occupation" },
+    { name: 'familyInformation', label: 'Family information', type: 'textarea' },
+    { name: 'childrenInformation', label: 'Information about children', type: 'textarea', when: v => hasPriorMarriage(v) && v.children === 'Yes' },
+    { name: 'familyBackground', label: 'Family background', type: 'textarea' },
+    { name: 'expectations', label: 'Partner expectations', type: 'textarea' },
+  ],
+  [{ name: 'declarationDate', label: 'Declaration date', type: 'date', required: true }, { name: 'acknowledgement', label: 'Typed name as acknowledgement', required: true }],
+]
+export const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
+export function validDate(value: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
+  const date = new Date(`${value}T12:00:00Z`)
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value
+}
+export function adultDate(value: string) {
+  if (!validDate(value)) return false
+  const [year, month, day] = value.split('-').map(Number)
+  const now = new Date()
+  const age = now.getFullYear() - year - (now.getMonth() + 1 < month || (now.getMonth() + 1 === month && now.getDate() < day) ? 1 : 0)
+  return age >= 18 && age <= 120
+}
+const shape: Record<string, z.ZodString | z.ZodBoolean> = {}
+for (const field of biodataFields.flat()) shape[field.name] = z.string().max(field.max ?? (field.type === 'textarea' ? 1200 : 200), 'Please shorten this entry.')
+shape.birthTimeUnknown = z.boolean()
+shape.declaration = z.boolean()
+shape.sharingConsent = z.boolean()
+export type BiodataValues = Record<string, string | boolean>
+export const biodataDefaults: BiodataValues = Object.fromEntries([...biodataFields.flat().map(field => [field.name, '']), ['birthTimeUnknown', false], ['declaration', false], ['sharingConsent', false]])
+export const biodataSchema = z.object(shape).superRefine((values, ctx) => {
+  const error = (field: string, message: string) => ctx.addIssue({ code: 'custom', path: [field], message })
+  for (const field of biodataFields.flat()) {
+    if (field.when && !field.when(values)) continue
+    const value = String(values[field.name]).trim()
+    if (field.required && !value) error(field.name, 'This field is required.')
+    if (value && field.options && !field.options.includes(value)) error(field.name, 'Choose an available option.')
+  }
+  if (String(values.fullName).trim().length < 2) error('fullName', 'Enter your full name, between 2 and 100 characters.')
+  if (String(values.fullName).trim().length > 100) error('fullName', 'Enter your full name, between 2 and 100 characters.')
+  if (!indianMobile(String(values.mobile))) error('mobile', 'Enter a valid 10-digit Indian mobile number starting with 6–9, optionally prefixed with +91.')
+  if (String(values.email).trim() && !z.email().safeParse(String(values.email).trim()).success) error('email', 'Enter a valid email address or leave this field blank.')
+  if (!adultDate(String(values.dob))) error('dob', 'Applicants must be adults aged 18 or over. Enter a valid date of birth.')
+  if (!values.birthTimeUnknown && values.birthTime && !/^([01]\d|2[0-3]):[0-5]\d$/.test(String(values.birthTime))) error('birthTime', 'Enter a valid time or choose Birth Time Unknown.')
+  if (values.height && (!/^\d+(\.\d)?$/.test(String(values.height)) || Number(values.height) < 80 || Number(values.height) > 250)) error('height', 'Enter a height between 80 and 250 cm.')
+  if (hasPriorMarriage(values) && values.children === 'Yes' && values.childrenCount && (!/^\d+$/.test(String(values.childrenCount)) || Number(values.childrenCount) < 1 || Number(values.childrenCount) > 30)) error('childrenCount', 'Enter a whole number between 1 and 30.')
+  if (values.maritalStatus === 'Widowed' && values.deathYear && (!/^\d{4}$/.test(String(values.deathYear)) || Number(values.deathYear) < 1900 || Number(values.deathYear) > new Date().getFullYear())) error('deathYear', 'Enter a valid past or current year.')
+  if (!values.declaration) error('declaration', 'Please accept the declaration.')
+  if (!validDate(String(values.declarationDate)) || String(values.declarationDate) > today()) error('declarationDate', 'Enter a valid date that is not in the future.')
+  const normalize = (v: string | boolean) => String(v).trim().replace(/\s+/g, ' ').normalize('NFC').toLocaleLowerCase()
+  if (normalize(values.acknowledgement) !== normalize(values.fullName)) error('acknowledgement', 'Type your full name to acknowledge the declaration.')
+})
+export function biodataSections(values: BiodataValues, t: <T>(value: T) => T) {
+  return biodataFields.map((fields, step) => ({ title: t(stepTitles[step]), rows: [
+    ...fields.filter(field => !field.when || field.when(values)).map(field => {
+      const value = String(values[field.name] ?? '').trim()
+      return { label: t(field.label), value: value ? field.options ? t(value) : value : t('Not provided') }
+    }),
+    ...(step === 2 && values.birthTimeUnknown ? [{ label: t('Birth Time'), value: t('Unknown') }] : []),
+  ] }))
+}

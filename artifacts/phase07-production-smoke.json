@@ -1,0 +1,126 @@
+{
+  "results": [
+    {
+      "route": "/",
+      "width": 390,
+      "reduced": "no-preference",
+      "status": 200
+    },
+    {
+      "route": "/about",
+      "width": 390,
+      "reduced": "no-preference",
+      "status": 200
+    },
+    {
+      "route": "/services",
+      "width": 390,
+      "reduced": "no-preference",
+      "status": 200
+    },
+    {
+      "route": "/how-it-works",
+      "width": 390,
+      "reduced": "no-preference",
+      "status": 200
+    },
+    {
+      "route": "/contact",
+      "width": 390,
+      "reduced": "no-preference",
+      "status": 200
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "reduced": "reduce",
+      "status": 200
+    },
+    {
+      "route": "/about",
+      "width": 390,
+      "reduced": "reduce",
+      "status": 200
+    },
+    {
+      "route": "/services",
+      "width": 390,
+      "reduced": "reduce",
+      "status": 200
+    },
+    {
+      "route": "/how-it-works",
+      "width": 390,
+      "reduced": "reduce",
+      "status": 200
+    },
+    {
+      "route": "/contact",
+      "width": 390,
+      "reduced": "reduce",
+      "status": 200
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "reduced": "no-preference",
+      "status": 200
+    },
+    {
+      "route": "/about",
+      "width": 1440,
+      "reduced": "no-preference",
+      "status": 200
+    },
+    {
+      "route": "/services",
+      "width": 1440,
+      "reduced": "no-preference",
+      "status": 200
+    },
+    {
+      "route": "/how-it-works",
+      "width": 1440,
+      "reduced": "no-preference",
+      "status": 200
+    },
+    {
+      "route": "/contact",
+      "width": 1440,
+      "reduced": "no-preference",
+      "status": 200
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "reduced": "reduce",
+      "status": 200
+    },
+    {
+      "route": "/about",
+      "width": 1440,
+      "reduced": "reduce",
+      "status": 200
+    },
+    {
+      "route": "/services",
+      "width": 1440,
+      "reduced": "reduce",
+      "status": 200
+    },
+    {
+      "route": "/how-it-works",
+      "width": 1440,
+      "reduced": "reduce",
+      "status": 200
+    },
+    {
+      "route": "/contact",
+      "width": 1440,
+      "reduced": "reduce",
+      "status": 200
+    }
+  ],
+  "errors": [],
+  "apacheConfig": "Options -MultiViews\nDirectoryIndex index.html\n\n<IfModule mod_rewrite.c>\n  RewriteEngine On\n  # Serve real assets and directories without rewriting them.\n  RewriteCond %{REQUEST_FILENAME} -f [OR]\n  RewriteCond %{REQUEST_FILENAME} -d\n  RewriteRule ^ - [L]\n  # Let React Router resolve application routes, including the custom 404.\n  RewriteRule ^ index.html [L]\n</IfModule>\n"
+}

@@ -1,0 +1,22 @@
+﻿// null means required client information has not yet been supplied.
+export const clientConfig = {
+  businessName: 'Apex Matrimony',
+  siteUrl: null as string | null, // Verified deployment origin for absolute social-sharing URLs.
+  logo: null as { src: string; alt: string } | null,
+  phone: null as string | null,
+  whatsapp: null as string | null, // International digits only, without + or spaces.
+  email: null as string | null,
+  officeAddress: null as string | null,
+  openingHours: [] as { days: string; hours: string }[],
+  googleMapsUrl: null as string | null, // Client-verified Google Maps directions/place link.
+  googleMapsEmbedUrl: null as string | null, // Verified Google Maps embed URL only.
+  socialLinks: [] as { label: string; url: string }[],
+  navigation: [
+    { label: 'Home', to: '/' },
+    { label: 'About Us', to: '/about' },
+    { label: 'Services', to: '/services' },
+    { label: 'How It Works', to: '/how-it-works' },
+  ],
+}
+
+
