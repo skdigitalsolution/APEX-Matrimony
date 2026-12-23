@@ -1,4 +1,10 @@
 export const en: Record<string, string> = {
+  "Submit": "Submit",
+  "Enquiry email": "Enquiry email",
+  "Submit downloads your biodata PDF and opens an email draft. Attach the downloaded PDF and press Send in your email app. Nothing is sent automatically.": "Submit downloads your biodata PDF and opens an email draft. Attach the downloaded PDF and press Send in your email app. Nothing is sent automatically.",
+  "I consent to sharing my biodata with Apex Bhagya by email after reviewing it. I understand that I must attach the PDF and send the email myself.": "I consent to sharing my biodata with Apex Bhagya by email after reviewing it. I understand that I must attach the PDF and send the email myself.",
+  "Hello Apex Bhagya, please find my biodata PDF attached for a matrimonial enquiry.": "Hello Apex Bhagya, please find my biodata PDF attached for a matrimonial enquiry.",
+  "PDF downloaded. Attach it to your email and press Send. If your email app did not open, use the enquiry email link above.": "PDF downloaded. Attach it to your email and press Send. If your email app did not open, use the enquiry email link above.",
   "APEX": "APEX",
   "Bhagya": "Bhagya",
   "Apex Bhagya": "Apex Bhagya",

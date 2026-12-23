@@ -11,7 +11,7 @@ export const clientConfig = {
   } as { src: string; lightSrc?: string; alt: string; width: number; height: number } | null,
   phone: null as string | null,
   whatsapp: null as string | null, // International digits only, without + or spaces.
-  email: null as string | null,
+  email: 'Sarojiniwakade94@gmail.com' as string | null,
   officeAddress: null as string | null,
   openingHours: [] as { days: string; hours: string }[],
   googleMapsUrl: null as string | null, // Client-verified Google Maps directions/place link.

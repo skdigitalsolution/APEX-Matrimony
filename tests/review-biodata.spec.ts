@@ -34,6 +34,28 @@ for (const language of ['en','mr'] as const) for (const mobile of [false,true]) 
   const label='Download Biodata PDF';
   await page.getByRole('button',{name:language==='mr'?mr[label]:label,exact:true}).click();
   await (await download).saveAs(`artifacts/review-${language}-${mobile?'touch':'desktop'}.pdf`);
+  const submitLabel=language==='mr'?mr['Submit']:'Submit';
+  const emailSubmit=page.getByRole('button',{name:submitLabel,exact:true});
+  await expect(emailSubmit).toBeDisabled();
+  await page.locator('input[name="sharingConsent"]').check();
+  await expect(emailSubmit).toBeEnabled();
+  await page.evaluate(()=>{
+    document.addEventListener('click',event=>{
+      const target=(event.target as Element).closest('a');
+      if(target?.href.startsWith('mailto:')){event.preventDefault();Object.assign(window,{testEmailDraft:target.href})}
+    },true);
+  });
+  const submissionPdf=page.waitForEvent('download');
+  await emailSubmit.click();
+  await (await submissionPdf).saveAs(`artifacts/email-enquiry-${language}-${mobile?'touch':'desktop'}.pdf`);
+  await expect(page.getByRole('status')).toBeVisible();
+  const draft=await page.evaluate(()=>(window as typeof window & {testEmailDraft:string}).testEmailDraft);
+  expect(draft).toContain('mailto:Sarojiniwakade94@gmail.com?');
+  expect(decodeURIComponent(draft)).not.toContain(name);
+  expect(draft).not.toContain('9876543210');
+  await page.screenshot({path:`artifacts/email-enquiry-${language}-${mobile?'touch':'desktop'}.png`,fullPage:true});
+  await page.locator('input[name="sharingConsent"]').uncheck();
+  await expect(emailSubmit).toBeDisabled();
   expect(errors).toEqual([]);
   await context.close();
  });

@@ -140,7 +140,7 @@ for (const lang of ['en', 'mr'] as const) for (const width of [390, 1440]) {
     expect(browserErrors).toEqual([])
     await expect(page.locator('.biodata-preview')).toContainText(name)
     await expect(page.locator('.biodata-preview')).not.toContainText('Fictional business fixture')
-    await expect(page.getByRole('button', { name: localized('WhatsApp unavailable', lang), exact: true })).toBeDisabled()
+    await expect(page.getByRole('button', { name: localized('Submit', lang), exact: true })).toBeDisabled()
     if (width === 1440) {
       const downloadPromise = page.waitForEvent('download')
       await page.getByRole('button', { name: localized('Download Biodata PDF', lang), exact: true }).click()
