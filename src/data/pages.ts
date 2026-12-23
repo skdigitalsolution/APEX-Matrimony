@@ -1,4 +1,4 @@
-﻿import type { HomeImage } from './home'
+import type { HomeImage } from './home'
 import { visualAssets } from './visual-assets.ts'
 
 export type PageMeta = { title: string; description: string }

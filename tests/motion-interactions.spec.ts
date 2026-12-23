@@ -1,4 +1,4 @@
-﻿import { test, expect, type Page } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 
 async function navigate(page: Page, label: string, width: number) {
   if (width < 1024) {

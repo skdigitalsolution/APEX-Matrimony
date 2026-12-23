@@ -1,4 +1,4 @@
-﻿import { test, expect, type Page } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 import { pageContent } from '../src/data/pages'
 import { enquiryWhatsappUrl, validateEnquiry, whatsappUrl, verifiedMapUrl, type EnquiryValues } from '../src/utils/enquiry'
 

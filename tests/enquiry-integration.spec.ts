@@ -1,4 +1,4 @@
-﻿import { test, expect, type Page } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 import { contextWhatsappUrl, directionsUrl, emailUrl, enquiryWhatsappUrl, indianMobile, phoneUrl, validateEnquiry, type EnquiryValues } from '../src/utils/enquiry'
 import { analyticsConfig } from '../src/config/analytics'
 import { trackContact } from '../src/utils/analytics'

@@ -1,4 +1,4 @@
-﻿import { test, expect, type Page } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 import { readFileSync, writeFileSync } from 'node:fs'
 import sharp from 'sharp'
 import { adultDate, biodataSchema, biodataDefaults, biodataSections, today } from '../src/data/biodata'
