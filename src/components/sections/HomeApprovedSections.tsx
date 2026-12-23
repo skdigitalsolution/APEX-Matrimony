@@ -20,7 +20,7 @@ export function HomeServices() {
     const services = publishedServices();
     if (services.length === 0)
         return null;
-    return <section className="section-space home-services" aria-label={t("Matrimony services")}><Container><SectionHeading eyebrow={content.eyebrow} title={t(content.title)}/><div className="home-service-grid mt-10">{t(services.map(item => <Reveal key={item.title}><article className="home-service"><div className="service-visual">{t(isApprovedImage(item.image) ? <HomePhoto image={item.image}/> : <Flower2 aria-hidden="true" size={36}/>)}</div><h3>{t(item.title)}</h3><p className="mt-3 text-secondary">{t(item.description)}</p><Link className="text-link inline-flex min-h-12 items-center gap-3 mt-3" onClick={() => trackContact('service_enquiry_click', 'homepage')} to={`/enquiry?service=${encodeURIComponent(item.id)}`}>{t("Enquire about ")}{t(item.title)}<ArrowUpRight size={16} aria-hidden="true"/></Link></article></Reveal>))}</div></Container></section>;
+    return <section className="section-space home-services" aria-label={t("Bhagya services")}><Container><SectionHeading eyebrow={content.eyebrow} title={t(content.title)}/><div className="home-service-grid mt-10">{t(services.map(item => <Reveal key={item.title}><article className="home-service"><div className="service-visual">{t(isApprovedImage(item.image) ? <HomePhoto image={item.image}/> : <Flower2 aria-hidden="true" size={36}/>)}</div><h3>{t(item.title)}</h3><p className="mt-3 text-secondary">{t(item.description)}</p><Link className="text-link inline-flex min-h-12 items-center gap-3 mt-3" onClick={() => trackContact('service_enquiry_click', 'homepage')} to={`/enquiry?service=${encodeURIComponent(item.id)}`}>{t("Enquire about ")}{t(item.title)}<ArrowUpRight size={16} aria-hidden="true"/></Link></article></Reveal>))}</div></Container></section>;
 }
 export function HomeProcess() {
     const { t } = useLanguage();
@@ -34,7 +34,7 @@ export function HomeDifferentiators() {
     const content = homeContent.differentiators;
     if (!isPublished(content))
         return null;
-    return <section className="section-space" aria-label={t("Why choose Apex Matrimony")}><Container><div className="home-difference-layout"><Reveal><SectionHeading eyebrow={content.eyebrow} title={t(content.title)}/>{t(isApprovedImage(content.image) && <HomePhoto image={content.image} className="difference-image mt-8"/>)}</Reveal><div className="space-y-6 lg:pt-20">{t(content.items.map(item => <Reveal key={item.title}><FeatureCard title={t(item.title)} icon={<Flower2 />}>{t(item.description)}</FeatureCard></Reveal>))}</div></div></Container></section>;
+    return <section className="section-space" aria-label={t("Why choose Apex Bhagya")}><Container><div className="home-difference-layout"><Reveal><SectionHeading eyebrow={content.eyebrow} title={t(content.title)}/>{t(isApprovedImage(content.image) && <HomePhoto image={content.image} className="difference-image mt-8"/>)}</Reveal><div className="space-y-6 lg:pt-20">{t(content.items.map(item => <Reveal key={item.title}><FeatureCard title={t(item.title)} icon={<Flower2 />}>{t(item.description)}</FeatureCard></Reveal>))}</div></div></Container></section>;
 }
 export function HomeGallery() {
     const { t } = useLanguage();

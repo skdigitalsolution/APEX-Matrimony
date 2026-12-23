@@ -7,7 +7,7 @@ for(const lang of ['en','mr']) for(const width of [390,1440]) {
  const page=await browser.newPage({viewport:{width,height:960},reducedMotion:'reduce'});
  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
  await page.goto(base+'/');await page.locator(`.language-switcher button[lang=${lang}]`).click();
- for(const [path,title,name] of [['/','Where Beautiful Journeys Begin','home'],['/about','About Us','about'],['/services','Matrimony Services','services'],['/how-it-works','How It Works','how-it-works'],['/contact','Contact Us','contact'],['/enquiry','Matrimonial enquiry','enquiry'],['/missing-page','404 — Page not found','404']]) {
+ for(const [path,title,name] of [['/','Where Beautiful Journeys Begin','home'],['/about','About Us','about'],['/services','Bhagya Services','services'],['/how-it-works','How It Works','how-it-works'],['/contact','Contact Us','contact'],['/enquiry','Matrimonial enquiry','enquiry'],['/missing-page','404 — Page not found','404']]) {
   const response=await page.goto(base+path);await expect(page.locator('html')).toHaveAttribute('lang',lang);await expect(page.getByRole('heading',{level:1})).toHaveText(lang==='mr'?mr[title]:title);
   if(response.status()!==200)throw Error('Static route '+path);
   await expect(page.locator('a[href^="https://wa.me/"],.mobile-contact-bar,.floating-whatsapp')).toHaveCount(0);

@@ -86,7 +86,7 @@ for (const width of [360, 390, 768, 1024, 1440, 1920]) {
       await expect(page.getByText('Enter a valid 10-digit Indian mobile number starting with 6–9, optionally prefixed with +91.')).toBeVisible()
       await expect(page.getByRole('button', { name: 'WhatsApp unavailable' })).toBeDisabled()
       await navigate(page, 'Services', width)
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Matrimony Services')
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bhagya Services')
       await navigate(page, 'How It Works', width)
       await expect(page.getByRole('heading', { level: 1 })).toHaveText('How It Works')
       if (reduced) {
@@ -121,7 +121,7 @@ test('reduced motion changes live and removes desktop parallax subscriptions', a
 test('fragment targets remain usable across routes and back navigation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
-  await page.getByRole('link', { name: 'Discover Apex Matrimony' }).click()
+  await page.getByRole('link', { name: 'Discover Apex Bhagya' }).click()
   await expect(page).toHaveURL(/#introduction$/)
   await expect.poll(() => page.locator('#introduction').evaluate(element => Math.abs(element.getBoundingClientRect().top - 100))).toBeLessThan(5)
   await page.locator('main').getByRole('link', { name: 'More About Apex' }).click()

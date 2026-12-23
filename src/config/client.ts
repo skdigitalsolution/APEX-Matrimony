@@ -1,6 +1,6 @@
 // null means required client information has not yet been supplied.
 export const clientConfig = {
-  businessName: 'Apex Matrimony',
+  businessName: 'Apex Bhagya',
   siteUrl: null as string | null, // Verified deployment origin for absolute social-sharing URLs.
   logo: {
     src: 'images/brand/apex-bhagya-logo.webp',

@@ -78,7 +78,7 @@ export default function Enquiry() {
     setReview(false); setStep(firstStep < 0 ? 6 : firstStep); focusHeading()
   })() }
   const sections = review ? biodataSections(values, t) : []
-  const whatsapp = whatsappUrl(clientConfig.whatsapp, t('Hello Apex Matrimony, I would like to discuss a matrimonial enquiry. I will attach my biodata PDF manually.'))
+  const whatsapp = whatsappUrl(clientConfig.whatsapp, t('Hello Apex Bhagya, I would like to discuss a matrimonial enquiry. I will attach my biodata PDF manually.'))
   function clear() {
     photoGeneration.current++
     reset(biodataDefaults); setPhoto(null); setPhotoError(''); setExportError(''); setReview(false); setStep(0); setResetOpen(false)
@@ -118,7 +118,7 @@ export default function Enquiry() {
           {sections.map((section, index) => <section key={index}><div className="biodata-preview-title"><h3>{section.title}</h3><button type="button" className="text-link" onClick={() => { setReview(false); setStep(index); focusHeading() }}>{t('Edit')}<span className="sr-only"> {section.title}</span></button></div><dl>{section.rows.map(row => <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}</dl></section>)}
           <p className="mt-6">{t('I declare that the information provided is true and accurate to the best of my knowledge.')}</p>
           <p className="mt-6 text-secondary">{t('Download the PDF first. Open WhatsApp, manually attach your downloaded PDF and send it yourself. Nothing is automatically attached, uploaded or submitted.')}</p>
-          <label className="biodata-checkbox mt-6"><input type="checkbox" {...register('sharingConsent')} />{t('I consent to sharing my biodata with Apex Matrimony through WhatsApp after reviewing it. I understand that I must attach and send the PDF myself.')}</label>
+          <label className="biodata-checkbox mt-6"><input type="checkbox" {...register('sharingConsent')} />{t('I consent to sharing my biodata with Apex Bhagya through WhatsApp after reviewing it. I understand that I must attach and send the PDF myself.')}</label>
           <div className="mt-6 flex flex-wrap gap-4"><button type="button" className="button button-primary" disabled={busy} onClick={() => void exportPdf()}>{t(busy ? 'Preparing PDF…' : 'Download Biodata PDF')}</button>{whatsapp && values.sharingConsent ? <a className="button button-outline" href={whatsapp} target="_blank" rel="noopener noreferrer" onClick={() => trackContact('whatsapp_click', 'form')}>{t('Contact on WhatsApp')}<span className="sr-only"> {t('(opens in a new tab)')}</span></a> : <button type="button" className="button button-outline" disabled>{t(whatsapp ? 'Consent required for WhatsApp' : 'WhatsApp unavailable')}</button>}</div>
           <p role={exportError ? 'alert' : undefined} className="biodata-error mt-4">{t(exportError)}</p>
         </div>}

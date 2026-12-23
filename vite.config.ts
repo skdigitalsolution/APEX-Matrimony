@@ -25,7 +25,7 @@ function withMeta(html: string, meta: PageMeta, image?: HomeImage | null, mobile
   ]
   if (clientConfig.siteUrl && /^https:\/\//.test(clientConfig.siteUrl)) {
     const shareImage = new URL(assetPath('images/social/apex-matrimony.png'), clientConfig.siteUrl).href
-    tags.push(`<meta data-visual-head property="og:image" content="${escapeHtml(shareImage)}" />`, `<meta data-visual-head name="twitter:card" content="summary_large_image" />`, `<meta data-visual-head name="twitter:image" content="${escapeHtml(shareImage)}" />`, `<meta data-visual-head property="og:image:width" content="1200" />`, `<meta data-visual-head property="og:image:height" content="630" />`, `<meta data-visual-head property="og:image:alt" content="Apex Matrimony wordmark with AI-generated wedding inspiration" />`)
+    tags.push(`<meta data-visual-head property="og:image" content="${escapeHtml(shareImage)}" />`, `<meta data-visual-head name="twitter:card" content="summary_large_image" />`, `<meta data-visual-head name="twitter:image" content="${escapeHtml(shareImage)}" />`, `<meta data-visual-head property="og:image:width" content="1200" />`, `<meta data-visual-head property="og:image:height" content="630" />`, `<meta data-visual-head property="og:image:alt" content="Apex Bhagya wordmark with AI-generated wedding inspiration" />`)
   }
   const preload = (asset: HomeImage, media?: string) => {
     const sources = asset.variants?.map(variant => `${assetPath(variant.src)} ${variant.width}w`).join(', ')

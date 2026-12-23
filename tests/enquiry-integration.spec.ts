@@ -32,7 +32,7 @@ for (const width of [360, 390, 768, 1024, 1440, 1920]) for (const reduced of [fa
     await page.goto('/')
     await page.evaluate(() => scrollTo({ top: 200, behavior: 'instant' }))
     const mobile = page.getByRole('navigation', { name: 'Quick contact' })
-    const floating = page.getByRole('link', { name: 'Contact Apex Matrimony on WhatsApp (opens in a new tab)' })
+    const floating = page.getByRole('link', { name: 'Contact Apex Bhagya on WhatsApp (opens in a new tab)' })
     const sticky = page.locator('.mobile-sticky-enquiry')
     const actions = width < 768 ? sticky : width < 1024 ? mobile : floating
     await expect(actions).toBeVisible()

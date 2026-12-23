@@ -58,7 +58,7 @@ test('reduced motion, direct routes and unconfigured client details', async ({ p
   await expect(page.getByRole('link', { name: /WhatsApp/ })).toHaveCount(0)
   await expect(page.locator('footer address')).toHaveCount(0)
   await expect(page.getByRole('navigation', { name: 'Main navigation', exact: true }).getByRole('link', { name: /Design system/ })).toHaveCount(0)
-  for (const [path, title] of [['/', 'Where Beautiful Journeys Begin'], ['/about', 'About Us'], ['/services', 'Matrimony Services'], ['/how-it-works', 'How It Works'], ['/contact', 'Contact Us'], ['/unknown-route', '404 — Page not found']]) {
+  for (const [path, title] of [['/', 'Where Beautiful Journeys Begin'], ['/about', 'About Us'], ['/services', 'Bhagya Services'], ['/how-it-works', 'How It Works'], ['/contact', 'Contact Us'], ['/unknown-route', '404 — Page not found']]) {
     await page.goto(path)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title)
   }

@@ -4,7 +4,7 @@ import { enquiryWhatsappUrl, validateEnquiry, whatsappUrl, verifiedMapUrl, type 
 
 const routes = [
   { path: '/about', key: 'about', title: 'About Us' },
-  { path: '/services', key: 'services', title: 'Matrimony Services' },
+  { path: '/services', key: 'services', title: 'Bhagya Services' },
   { path: '/how-it-works', key: 'howItWorks', title: 'How It Works' },
   { path: '/contact', key: 'contact', title: 'Contact Us' },
 ] as const

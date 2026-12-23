@@ -14,6 +14,6 @@ export function WhatsAppButton({ context = 'general' }: {
     const destination = contextWhatsappUrl(clientConfig.whatsapp, context, undefined, t);
     if (!destination)
         return null;
-    return <motion.a href={destination} target="_blank" rel="noopener noreferrer" onClick={() => trackContact('whatsapp_click', 'floating')} initial={reduced ? false : { opacity: 0.86, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : motionTokens.duration.control, ease: motionTokens.ease }} aria-label={t("Contact Apex Matrimony on WhatsApp (opens in a new tab)")} className="button button-primary floating-whatsapp">{""}<MessageCircle aria-hidden="true"/><span>{t("WhatsApp")}</span>{""}</motion.a>;
+    return <motion.a href={destination} target="_blank" rel="noopener noreferrer" onClick={() => trackContact('whatsapp_click', 'floating')} initial={reduced ? false : { opacity: 0.86, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : motionTokens.duration.control, ease: motionTokens.ease }} aria-label={t("Contact Apex Bhagya on WhatsApp (opens in a new tab)")} className="button button-primary floating-whatsapp">{""}<MessageCircle aria-hidden="true"/><span>{t("WhatsApp")}</span>{""}</motion.a>;
 }
 

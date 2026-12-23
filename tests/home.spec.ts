@@ -21,11 +21,11 @@ for (const width of [360, 390, 768, 1024, 1440, 1920]) {
       expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44)
     }
     await expect(page.getByRole('link', { name: /WhatsApp/ })).toHaveCount(0)
-    for (const name of ['Matrimony services', 'How it works', 'Why choose Apex Matrimony', 'Success stories', 'Client testimonials', 'Frequently asked questions']) {
+    for (const name of ['Bhagya services', 'How it works', 'Why choose Apex Bhagya', 'Success stories', 'Client testimonials', 'Frequently asked questions']) {
       await expect(page.getByRole('region', { name, exact: true })).toHaveCount(0)
     }
     await expect(page.getByRole('region', { name: 'Maharashtrian wedding gallery' }).getByRole('button', { name: /View photograph:/ })).toHaveCount(6)
-    await page.getByRole('link', { name: 'Discover Apex Matrimony' }).click()
+    await page.getByRole('link', { name: 'Discover Apex Bhagya' }).click()
     await expect(page).toHaveURL(/#introduction$/)
     await page.getByRole('heading', { name: 'Begin Your Journey Together' }).scrollIntoViewIfNeeded()
     await expect(page.locator('.home-final-cta').locator('.button').first()).toBeVisible()

@@ -21,5 +21,5 @@ export function Brand({ variant = 'default', className }: { variant?: 'default' 
             />
         );
     }
-    return <span className="brand" aria-label={t(clientConfig.businessName)}><span className="brand-name">{t("APEX")}</span><span className="brand-subtitle">{t("Matrimony")}</span></span>;
+    return <span className="brand" aria-label={t(clientConfig.businessName)}><span className="brand-name">{t("APEX")}</span><span className="brand-subtitle">{t("Bhagya")}</span></span>;
 }

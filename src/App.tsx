@@ -1,4 +1,4 @@
-﻿import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { RootLayout } from './components/layout/RootLayout';
 import Home from './pages/Home/Home';
 import About from './pages/About/About';

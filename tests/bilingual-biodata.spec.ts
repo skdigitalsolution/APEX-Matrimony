@@ -18,7 +18,7 @@ for (const lang of ['en', 'mr'] as const) for (const width of [360, 390, 768, 10
     await language(page, lang)
     const errors: string[] = []
     page.on('pageerror', error => errors.push(error.message))
-    for (const [path, heading] of [['/', 'Where Beautiful Journeys Begin'], ['/about', 'About Us'], ['/services', 'Matrimony Services'], ['/how-it-works', 'How It Works'], ['/contact', 'Contact Us'], ['/enquiry', 'Matrimonial enquiry'], ['/does-not-exist', '404 — Page not found']]) {
+    for (const [path, heading] of [['/', 'Where Beautiful Journeys Begin'], ['/about', 'About Us'], ['/services', 'Bhagya Services'], ['/how-it-works', 'How It Works'], ['/contact', 'Contact Us'], ['/enquiry', 'Matrimonial enquiry'], ['/does-not-exist', '404 — Page not found']]) {
       await page.goto(path)
       await expect(page.locator('html')).toHaveAttribute('lang', lang)
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(localized(heading, lang))

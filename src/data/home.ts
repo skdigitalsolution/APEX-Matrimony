@@ -27,12 +27,12 @@ export type Testimonial = { quote: string; attribution: string; approved: boolea
 // No services, claims, workflows, reviews or FAQ answers are inferred from drafts.
 export const homeContent = {
   meta: {
-    title: 'Apex Matrimony | Where Beautiful Journeys Begin',
-    description: 'Discover Apex Matrimony, an informational matrimonial website inspired by Maharashtrian traditions, meaningful connections and lifelong companionship.',
+    title: 'Apex Bhagya | Where Beautiful Journeys Begin',
+    description: 'Discover Apex Bhagya, an informational matrimonial website inspired by Maharashtrian traditions, meaningful connections and lifelong companionship.',
   },
   hero: {
     enabled: true,
-    eyebrow: 'Apex Matrimony',
+    eyebrow: 'Apex Bhagya',
     title: 'Where Beautiful Journeys Begin',
     titleLines: ['Where Beautiful', 'Journeys Begin'],
     description: 'Meaningful connections. Lifelong companionship.',
@@ -46,9 +46,9 @@ export const homeContent = {
   about: {
     enabled: true,
     eyebrow: 'Tradition, thoughtfully carried forward',
-    title: 'About Apex Matrimony',
+    title: 'About Apex Bhagya',
     lead: 'Every new chapter begins with a meaningful connection.',
-    description: 'Apex Matrimony brings a Maharashtrian perspective to the idea of lifelong companionship â€” a meeting of shared traditions, personal hopes and new beginnings.',
+    description: 'Apex Bhagya brings a Maharashtrian perspective to the idea of lifelong companionship â€” a meeting of shared traditions, personal hopes and new beginnings.',
     cta: { label: 'More About Apex', to: '/about' },
     fallbackWords: ['Tradition.', 'Connection.', 'Companionship.'],
     image: visualAssets['home-introduction'] as HomeImage | null,
@@ -62,10 +62,10 @@ export const homeContent = {
       { title: 'Receive personalized assistance.', description: 'Understand the support available for your journey.' },
     ],
   } as Section<ProcessStep>,
-  differentiators: { enabled: false, approved: false, eyebrow: 'Why Apex Matrimony', title: 'What makes our approach personal.', image: null as HomeImage | null, items: [] } as Section<Differentiator> & { image: HomeImage | null },
+  differentiators: { enabled: false, approved: false, eyebrow: 'Why Apex Bhagya', title: 'What makes our approach personal.', image: null as HomeImage | null, items: [] } as Section<Differentiator> & { image: HomeImage | null },
   gallery: {
     enabled: true, approved: true, eyebrow: 'Wedding inspiration', title: 'Moments that hold meaning.',
-    description: 'An AI-generated editorial collection inspired by Maharashtrian wedding traditions. These illustrative scenes do not depict Apex Matrimony customers or actual client weddings.',
+    description: 'An AI-generated editorial collection inspired by Maharashtrian wedding traditions. These illustrative scenes do not depict Apex Bhagya customers or actual client weddings.',
     items: [visualAssets['gallery-ceremony'], visualAssets['gallery-nauvari'], visualAssets['gallery-mandap'], visualAssets['gallery-paithani'], visualAssets['gallery-details'], visualAssets['gallery-couple']] as HomeImage[],
   },
   stories: { enabled: false, approved: false, eyebrow: 'Real journeys', title: 'Stories, shared with permission.', items: [] } as Section<Story>,

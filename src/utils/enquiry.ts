@@ -27,10 +27,10 @@ export function whatsappUrl(number: string | null | undefined, message = ''): st
 }
 export type EnquiryContext = 'general' | 'homepage' | 'service' | 'consultation'
 export const enquiryMessages: Record<EnquiryContext, string> = {
-  general: 'Hello Apex Matrimony, I would like to make an enquiry.',
-  homepage: 'Hello Apex Matrimony, I visited your website and would like to know more.',
-  service: 'Hello Apex Matrimony, I would like information about your matrimonial services.',
-  consultation: 'Hello Apex Matrimony, I would like to enquire about a consultation.',
+  general: 'Hello Apex Bhagya, I would like to make an enquiry.',
+  homepage: 'Hello Apex Bhagya, I visited your website and would like to know more.',
+  service: 'Hello Apex Bhagya, I would like information about your matrimonial services.',
+  consultation: 'Hello Apex Bhagya, I would like to enquire about a consultation.',
 }
 export function contextWhatsappUrl(number: string | null | undefined, context: EnquiryContext = 'general', serviceTitle?: string, translate: (value: string) => string = value => value): string | null {
   return whatsappUrl(number, context === 'service' && serviceTitle ? `${translate(enquiryMessages.service)}\n${translate('Service')}: ${translate(serviceTitle.trim())}` : translate(enquiryMessages[context]))
@@ -38,7 +38,7 @@ export function contextWhatsappUrl(number: string | null | undefined, context: E
 export function enquiryWhatsappUrl(number: string | null | undefined, values: EnquiryValues, serviceTitle?: string, context: EnquiryContext = 'general', translate: (value: string) => string = value => value): string | null {
   if (Object.keys(validateEnquiry(values)).length > 0) return null
   const lines = [
-    translate('Matrimony enquiry'),
+    translate('Bhagya enquiry'),
     translate(enquiryMessages[context]),
     ...(serviceTitle ? [`${translate('Service')}: ${translate(serviceTitle.trim())}`] : []),
     `${translate('Full name')}: ${values.fullName.trim()}`,

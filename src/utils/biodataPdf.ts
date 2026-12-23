@@ -21,7 +21,7 @@ export async function downloadBiodata(values: BiodataValues, photo: string | nul
     import('jspdf'),
     loadBrandLogo(),
     document.fonts.load('400 15px "Noto Sans Devanagari"', 'विवाह माहिती English'),
-    document.fonts.load('500 28px "Noto Sans Devanagari"', 'एपेक्स Matrimony'),
+    document.fonts.load('500 28px "Noto Sans Devanagari"', 'एपेक्स Bhagya'),
   ])
   await document.fonts.ready
   const width = 794, height = 1123, left = 48, right = 746, bottom = 1030, scale = 1.5
@@ -55,7 +55,7 @@ export async function downloadBiodata(values: BiodataValues, photo: string | nul
     if (!context) throw Error('Canvas unavailable')
     ctx = context; ctx.scale(scale, scale); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, width, height); ctx.textBaseline = 'top'
     pages.push({ canvas, ctx })
-    ctx.font = font(28, 500); ctx.fillStyle = '#711c35'; ctx.fillText(t('Apex Matrimony'), left, 40)
+    ctx.font = font(28, 500); ctx.fillStyle = '#711c35'; ctx.fillText(t('Apex Bhagya'), left, 40)
     if (brandLogo && brandLogo.naturalWidth > 0 && brandLogo.naturalHeight > 0) {
       const logoHeight = 46
       const logoWidth = (brandLogo.naturalWidth / brandLogo.naturalHeight) * logoHeight
@@ -107,7 +107,7 @@ export async function downloadBiodata(values: BiodataValues, photo: string | nul
       ctx!.font = font(); ctx!.fillStyle = '#29221f'; draw(lines, left, y); y += lines.length * 26 + 24
     }
     const pdf = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4', compress: true })
-    pdf.setProperties({ title: t('Matrimonial biodata'), creator: 'Apex Matrimony', subject: t('Privately prepared biodata') })
+    pdf.setProperties({ title: t('Matrimonial biodata'), creator: 'Apex Bhagya', subject: t('Privately prepared biodata') })
     for (const [index, item] of pages.entries()) {
       item.ctx.fillStyle = '#71635d'; item.ctx.font = font(11)
       item.ctx.fillText(`${t('Prepared locally. Not submitted.')} · ${index + 1} / ${pages.length}`, left, 1070)
