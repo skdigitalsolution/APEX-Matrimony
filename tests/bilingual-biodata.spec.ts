@@ -142,14 +142,17 @@ for (const lang of ['en', 'mr'] as const) for (const width of [390, 1440]) {
     await expect(page.locator('.biodata-preview')).not.toContainText('Fictional business fixture')
     await expect(page.getByRole('button', { name: localized('Submit', lang), exact: true })).toBeDisabled()
     if (width === 1440) {
+      await page.locator('input[name="sharingConsent"]').check()
+      await page.evaluate(() => document.addEventListener('click', event => { if ((event.target as Element).closest('a')?.href.startsWith('mailto:')) event.preventDefault() }, true))
       const downloadPromise = page.waitForEvent('download')
-      await page.getByRole('button', { name: localized('Download Biodata PDF', lang), exact: true }).click()
+      await page.getByRole('button', { name: localized('Submit', lang), exact: true }).click()
       const download = await downloadPromise
       const path = `artifacts/apex-biodata-test-only-${lang}.pdf`
       await download.saveAs(path)
       const pdf = readFileSync(path)
       expect(pdf.subarray(0, 5).toString()).toBe('%PDF-')
       expect(pdf.length).toBeGreaterThan(20000)
+      expect(pdf.toString('latin1').match(/\/Type \/Page\b/g)).toHaveLength(2)
       // The locally rendered JPEGs embedded in the PDF also permit visual verification of Devanagari shaping.
       const start = pdf.indexOf(Buffer.from([0xff, 0xd8, 0xff]))
       if (start >= 0) { const end = pdf.indexOf(Buffer.from([0xff, 0xd9]), start); if (end >= 0) writeFileSync(`artifacts/apex-biodata-test-only-${lang}-page1.jpg`, pdf.subarray(start, end + 2)) }

@@ -1,4 +1,4 @@
-import type { BiodataValues } from '../data/biodata'
+﻿import type { BiodataValues } from '../data/biodata'
 import { biodataSections } from '../data/biodata'
 import type { Language, Translate } from '../i18n/context'
 import { assetUrl } from './assetUrl'
@@ -24,11 +24,11 @@ export async function downloadBiodata(values: BiodataValues, photo: string | nul
     document.fonts.load('500 28px "Noto Sans Devanagari"', 'एपेक्स Bhagya'),
   ])
   await document.fonts.ready
-  const width = 794, height = 1123, left = 48, right = 746, bottom = 1030, scale = 1.5
+  const width = 794, height = 1123, left = 48, right = 746, bottom = 1030, scale = 2
   const pages: { canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D }[] = []
   let ctx: CanvasRenderingContext2D
   let y = 40
-  const font = (size = 15, weight = 400) => `${weight} ${size}px "Noto Sans Devanagari", sans-serif`
+  const font = (size = 12, weight = 400) => `${weight} ${size}px "Noto Sans Devanagari", sans-serif`
   const wrap = (value: string, maxWidth: number): string[] => {
     const lines: string[] = []
     for (const paragraph of value.split('\n')) {
@@ -48,7 +48,7 @@ export async function downloadBiodata(values: BiodataValues, photo: string | nul
     }
     return lines
   }
-  const draw = (lines: string[], x: number, top: number, lineHeight = 26) => lines.forEach((line, index) => ctx.fillText(line, x, top + index * lineHeight))
+  const draw = (lines: string[], x: number, top: number, lineHeight = 18) => lines.forEach((line, index) => ctx.fillText(line, x, top + index * lineHeight))
   const page = () => {
     const canvas = document.createElement('canvas'); canvas.width = Math.round(width * scale); canvas.height = Math.round(height * scale)
     const context = canvas.getContext('2d')
@@ -71,40 +71,47 @@ export async function downloadBiodata(values: BiodataValues, photo: string | nul
     page()
     if (photo) {
       const image = new Image(); image.src = photo; await image.decode()
-      const ratio = Math.min(150 / image.width, 180 / image.height)
-      ctx!.drawImage(image, left, y, image.width * ratio, image.height * ratio); y += 200
+      const ratio = Math.min(90 / image.width, 105 / image.height)
+      ctx!.drawImage(image, right - image.width * ratio, 94, image.width * ratio, image.height * ratio); y = 210
     }
-    for (const section of biodataSections(values, t)) {
-      ctx!.font = font(20, 500)
+    for (const [sectionIndex, section] of biodataSections(values, t).entries()) {
+      // Keep standard entries on two A4 pages, retaining continuation pages for long answers.
+      if (sectionIndex === 4) page()
+      ctx!.font = font(15, 500)
       const heading = wrap(section.title, right - left)
-      ensure(heading.length * 32 + 80)
-      ctx!.font = font(20, 500); ctx!.fillStyle = '#711c35'; draw(heading, left, y, 32); y += heading.length * 32 + 12
-      rule(); y += 14
+      ensure(heading.length * 22 + 40)
+      ctx!.fillStyle = '#fff0f3'; ctx!.fillRect(left, y, right - left, heading.length * 22 + 10);
+      ctx!.font = font(15, 500); ctx!.fillStyle = '#711c35'; draw(heading, left + 8, y + 5, 22); y += heading.length * 22 + 10
+      rule(); y += 4
       for (const row of section.rows) {
         ctx!.font = font()
         const labels = wrap(row.label, 205), answers = wrap(row.value, right - left - 235)
-        const rowHeight = Math.max(labels.length, answers.length) * 26 + 20
+        const rowHeight = Math.max(labels.length, answers.length) * 18 + 8
         if (rowHeight <= bottom - 135) ensure(rowHeight)
         const count = Math.max(labels.length, answers.length)
         let offset = 0
         while (offset < count) {
-          if (bottom - y < 100) page()
+          if (bottom - y < 30) page()
           ctx!.font = font()
           const continuedLabel = offset ? wrap(`${row.label} (${t('continued')})`, 205) : labels
-          const capacity = Math.max(continuedLabel.length, Math.floor((bottom - y - 28) / 26))
+          const capacity = Math.max(continuedLabel.length, Math.floor((bottom - y - 12) / 18))
           const take = Math.min(count - offset, capacity)
-          ctx!.fillStyle = '#71635d'; draw(continuedLabel, left, y)
-          ctx!.fillStyle = '#29221f'; draw(answers.slice(offset, offset + take), left + 235, y)
-          y += Math.max(continuedLabel.length, take) * 26 + 20; rule(); y += 8
+          const cellHeight = Math.max(continuedLabel.length, take) * 18 + 8
+          ctx!.fillStyle = '#f4f5f7'; ctx!.fillRect(left, y, 223, cellHeight)
+          ctx!.strokeStyle = '#cbd0d8'; ctx!.lineWidth = .6; ctx!.strokeRect(left, y, right - left, cellHeight)
+          ctx!.beginPath(); ctx!.moveTo(left + 223, y); ctx!.lineTo(left + 223, y + cellHeight); ctx!.stroke()
+          ctx!.fillStyle = '#71635d'; draw(continuedLabel, left + 6, y + 4)
+          ctx!.fillStyle = '#29221f'; draw(answers.slice(offset, offset + take), left + 235, y + 4)
+          y += cellHeight
           offset += take
           if (offset < count) page()
         }
       }
-      y += 12
+      y += 8
     }
     for (const paragraph of ['I declare that the information provided is true and accurate to the best of my knowledge.', 'A typed name is an acknowledgement, not a verified digital signature.']) {
-      ctx!.font = font(); const lines = wrap(t(paragraph), right - left); ensure(lines.length * 26 + 24)
-      ctx!.font = font(); ctx!.fillStyle = '#29221f'; draw(lines, left, y); y += lines.length * 26 + 24
+      ctx!.font = font(); const lines = wrap(t(paragraph), right - left); ensure(lines.length * 18 + 14)
+      ctx!.font = font(); ctx!.fillStyle = '#29221f'; draw(lines, left, y); y += lines.length * 18 + 14
     }
     const pdf = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4', compress: true })
     pdf.setProperties({ title: t('Matrimonial biodata'), creator: 'Apex Bhagya', subject: t('Privately prepared biodata') })
@@ -117,3 +124,5 @@ export async function downloadBiodata(values: BiodataValues, photo: string | nul
     pdf.save(`apex-biodata-${language}.pdf`)
   } finally { pages.forEach(({ canvas }) => { canvas.width = 0; canvas.height = 0 }) }
 }
+
+

@@ -168,7 +168,7 @@ export default function Enquiry() {
           <p className="mt-6">{t('I declare that the information provided is true and accurate to the best of my knowledge.')}</p>
           <p className="mt-6 text-secondary">{t('Submit downloads your biodata PDF and opens an email draft. Attach the downloaded PDF and press Send in your email app. Nothing is sent automatically.')}</p>
           <label className="biodata-checkbox mt-6"><input type="checkbox" {...register('sharingConsent')} />{t('I consent to sharing my biodata with Apex Bhagya by email after reviewing it. I understand that I must attach the PDF and send the email myself.')}</label>
-          <div className="mt-6 flex flex-wrap gap-4"><button type="button" className="button button-primary" disabled={busy} onClick={() => void exportPdf()}>{t(busy ? 'Preparing PDF…' : 'Download Biodata PDF')}</button><button type="button" className="button button-outline" disabled={busy || !values.sharingConsent || !emailDraft} onClick={() => void submitEmail()}>{t('Submit')}</button></div>
+          <div className="mt-6 flex flex-wrap gap-4"><button type="button" className="button button-primary" disabled={busy || !values.sharingConsent || !emailDraft} onClick={() => void submitEmail()}>{t('Submit')}</button></div>
           {emailDraft && <p className="mt-3 text-sm">{t('Enquiry email')}: <a className="text-link" href={emailDraft}>{enquiryEmail}</a></p>}
           {emailReady && <p className="mt-3 text-sm" role="status">{t('PDF downloaded. Attach it to your email and press Send. If your email app did not open, use the enquiry email link above.')}</p>}
           <p role={exportError ? 'alert' : undefined} className="biodata-error mt-4">{t(exportError)}</p>
