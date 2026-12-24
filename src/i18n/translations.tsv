@@ -449,10 +449,79 @@ Layout	मांडणी
 Motion	हालचाल
 Matrimonial Enquiry	विवाह नोंदणी अर्ज
 Apex Bhagya logo	एपेक्स भाग्य लोगो
-
+Caste	जात
+Nadi	नाडी
+Aadi	आदि
+Madhya	मध्य
+Antya	अंत्य
+Gana	गण
+Dev	देव
+Manushya	मनुष्य
+Rakshasa	राक्षस
+Varna	वर्ण (पत्रिका)
+Brahmin	ब्राह्मण
+Kshatriya	क्षत्रिय
+Vaishya	वैश्य
+Shudra	शूद्र
+Mangal Dosha	मंगळ
+Partial (Saumya)	सौम्य मंगळ
+Height	उंची
+Height (Feet)	उंची (फूट)
+Height (Inches)	उंची (इंच)
+Feet	फूट
+Inches	इंच
+Please select both feet and inches for height.	उंचीसाठी फूट आणि इंच दोन्ही निवडा.
+4 ft	४ फूट
+5 ft	५ फूट
+6 ft	६ फूट
+7 ft	७ फूट
+0 in	० इंच
+1 in	१ इंच
+2 in	२ इंच
+3 in	३ इंच
+4 in	४ इंच
+5 in	५ इंच
+6 in	६ इंच
+7 in	७ इंच
+8 in	८ इंच
+9 in	९ इंच
+10 in	१० इंच
+11 in	११ इंच
+Education	शिक्षण
+10th / SSC	१० वी / एसएससी
+12th / HSC	१२ वी / एचएससी
+Diploma / ITI	डिप्लोमा / आयटीआय
+Graduate (BA / BCom / BSc)	पदवीधर (BA / BCom / BSc)
+Engineering / B.E. / B.Tech	अभियांत्रिकी (B.E. / B.Tech)
+Medical (MBBS / BDS / BAMS / BHMS)	वैद्यकीय (MBBS / BDS / BAMS / BHMS)
+Post Graduate (MA / MCom / MSc / MBA / MCA / M.Tech)	पदव्युत्तर (MA / MCom / MSc / MBA / MCA / M.Tech)
+CA / CS / ICWA	सीए / सीएस / आयसीडब्ल्यूए
+LLB / LLM	एलएलबी / एलएलएम
+PhD / Doctorate	पीएचडी / डॉक्टरेट
+Physical Disability	व्यंग
+Monthly Income (INR)	मासिक उत्पन्न (INR)
+No income	उत्पन्न नाही
+Below ₹25,000	₹२५,००० पेक्षा कमी
+₹25,000 – ₹50,000	₹२५,००० – ₹५०,०००
+₹50,000 – ₹1,00,000	₹५०,००० – ₹१,००,०००
+₹1,00,000 – ₹2,00,000	₹१,००,००० – ₹२,००,०००
+Above ₹2,00,000	₹२,००,००० पेक्षा जास्त
 Submit	सादर करा
 Enquiry email	चौकशीसाठी ईमेल
 Submit downloads your biodata PDF and opens an email draft. Attach the downloaded PDF and press Send in your email app. Nothing is sent automatically.	सादर करा दाबल्यावर तुमची माहितीपत्रक पीडीएफ डाउनलोड होईल आणि ईमेलचा मसुदा उघडेल. डाउनलोड केलेली पीडीएफ जोडा व तुमच्या ईमेल ॲपमधून पाठवा. काहीही आपोआप पाठवले जात नाही.
 I consent to sharing my biodata with Apex Bhagya by email after reviewing it. I understand that I must attach the PDF and send the email myself.	माहिती तपासल्यानंतर माझे माहितीपत्रक ईमेलद्वारे एपेक्स भाग्यला पाठवण्यास मी संमती देते/देतो. पीडीएफ स्वतः जोडून ईमेल पाठवणे आवश्यक आहे, हे मला मान्य आहे.
 Hello Apex Bhagya, please find my biodata PDF attached for a matrimonial enquiry.	नमस्कार एपेक्स भाग्य, विवाहविषयक चौकशीसाठी माझे माहितीपत्रक पीडीएफ जोडत आहे.
 PDF downloaded. Attach it to your email and press Send. If your email app did not open, use the enquiry email link above.	पीडीएफ डाउनलोड झाली आहे. ती ईमेलला जोडून पाठवा. ईमेल ॲप उघडले नसल्यास वरील चौकशीसाठी ईमेल दुवा वापरा.
+Sub-Caste	पोटजात
+Specify Caste	जात नमूद करा
+Specify Sub-Caste	पोटजात नमूद करा
+Select Caste	जात निवडा
+Select Sub-Caste	पोटजात निवडा
+Select Caste first	प्रथम जात निवडा
+Search caste…	जात शोधा…
+Search sub-caste…	पोटजात शोधा…
+No matching options	जुळणारे पर्याय उपलब्ध नाहीत
+Choose a caste.	कृपया जात निवडा.
+Choose a sub-caste.	कृपया पोटजात निवडा.
+Enter your caste.	कृपया तुमची जात लिहा.
+Enter your sub-caste.	कृपया तुमची पोटजात लिहा.

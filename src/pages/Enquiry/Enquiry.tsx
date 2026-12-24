@@ -6,9 +6,11 @@ import { motion } from 'framer-motion'
 import { useLanguage } from '../../i18n/useLanguage'
 import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference'
 import { biodataDefaults, biodataFields, biodataSchema, biodataSections, stepTitles, today, type BiodataValues } from '../../data/biodata'
+import { CASTE_OPTIONS, getSubCastesForCaste } from '../../data/castes'
 import { clientConfig } from '../../config/client'
 import { usePageMeta } from '../../hooks/usePageMeta'
 import { Container } from '../../components/ui/Container'
+import { SearchableSelect } from '../../components/ui/SearchableSelect'
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import { entranceTransition } from '../../config/motion'
 import './enquiry.css'
@@ -29,14 +31,14 @@ export default function Enquiry() {
   const titleRef = useRef<HTMLHeadingElement>(null)
   const photoInput = useRef<HTMLInputElement>(null)
   const photoGeneration = useRef(0)
-  const { register, control, trigger, handleSubmit, reset, getValues, setError, clearErrors, formState: { errors } } = useForm<BiodataValues>({ resolver: zodResolver(biodataSchema), defaultValues: biodataDefaults, shouldUnregister: false, mode: 'onTouched', reValidateMode: 'onChange' })
+  const { register, control, trigger, handleSubmit, reset, getValues, setValue, setError, clearErrors, formState: { errors } } = useForm<BiodataValues>({ resolver: zodResolver(biodataSchema), defaultValues: biodataDefaults, shouldUnregister: false, mode: 'onTouched', reValidateMode: 'onChange' })
   const values = { ...biodataDefaults, ...useWatch({ control }) } as BiodataValues
   usePageMeta(enquiryPageContent.meta)
   const focusHeading = () => requestAnimationFrame(() => titleRef.current?.focus())
   const [validationIssues, setValidationIssues] = useState<{ field: string; message: string }[]>([])
   function focusInvalid(field: string) {
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      const input = document.querySelector<HTMLElement>(`[name="${field}"]`)
+      const input = document.querySelector<HTMLElement>(`[name="${field}"], #biodata-${field}`)
       input?.focus({ preventScroll: true })
       input?.scrollIntoView({ block: 'center', behavior: reduced ? 'instant' : 'smooth' })
     }))
@@ -110,7 +112,7 @@ export default function Enquiry() {
     const firstStep = biodataFields.findIndex(fields => fields.some(field => invalid[field.name]))
     setReview(false); setStep(firstStep < 0 ? 6 : firstStep); focusHeading()
   })() }
-  const sections = review ? biodataSections(values, t) : []
+  const sections = review ? biodataSections(values, t, language) : []
   const enquiryEmail = clientConfig.email
   const emailDraft = enquiryEmail ? `mailto:${enquiryEmail}?subject=${encodeURIComponent(t('Matrimonial enquiry'))}&body=${encodeURIComponent(t('Hello Apex Bhagya, please find my biodata PDF attached for a matrimonial enquiry.'))}` : null
   async function submitEmail() {
@@ -148,6 +150,88 @@ export default function Enquiry() {
           <div className="biodata-field-grid">
             {step === 2 && <label className="biodata-checkbox full"><input type="checkbox" {...register('birthTimeUnknown')} />{t('Birth Time Unknown')}</label>}
             {biodataFields[step].filter(field => !field.when || field.when(values)).map(field => {
+              if (field.name === 'heightInches') return null
+              if (field.name === 'casteId') {
+                const previousIssue = validationIssues.find(issue => issue.field === 'casteId')
+                return <div key="casteId" className="form-field">
+                  <label htmlFor="biodata-casteId">{t('Caste')} <span>{t('(required)')}</span></label>
+                  <SearchableSelect
+                    id="biodata-casteId"
+                    name="casteId"
+                    value={String(values.casteId ?? '')}
+                    options={CASTE_OPTIONS}
+                    language={language}
+                    placeholder={t('Select Caste')}
+                    searchPlaceholder={t('Search caste…')}
+                    emptyLabel={t('No matching options')}
+                    invalid={Boolean(errors.casteId)}
+                    describedBy={errors.casteId ? 'biodata-casteId-error' : undefined}
+                    onChange={nextCasteId => {
+                      const prevCasteId = String(getValues('casteId') ?? '')
+                      setValue('casteId', nextCasteId, { shouldValidate: true, shouldDirty: true, shouldTouch: true })
+                      if (nextCasteId !== 'other') {
+                        setValue('casteOther', '', { shouldValidate: false, shouldDirty: true })
+                      }
+                      if (prevCasteId !== nextCasteId) {
+                        setValue('subCasteId', nextCasteId === 'other' ? 'other' : '', { shouldValidate: nextCasteId === 'other', shouldDirty: true })
+                        setValue('subCasteOther', '', { shouldValidate: false, shouldDirty: true })
+                        clearErrors(['subCasteId', 'subCasteOther'])
+                      }
+                    }}
+                    onBlur={() => { void trigger('casteId') }}
+                  />
+                  {(errors.casteId || previousIssue) && <p id="biodata-casteId-error" role={errors.casteId ? 'alert' : undefined} aria-hidden={!errors.casteId} style={{ visibility: errors.casteId ? 'visible' : 'hidden' }} className="biodata-error">{t(String(errors.casteId?.message ?? previousIssue?.message ?? 'Please check this field.'))}</p>}
+                </div>
+              }
+              if (field.name === 'subCasteId') {
+                const casteId = String(values.casteId ?? '').trim()
+                const subCastes = getSubCastesForCaste(casteId)
+                const previousIssue = validationIssues.find(issue => issue.field === 'subCasteId')
+                return <div key="subCasteId" className="form-field">
+                  <label htmlFor="biodata-subCasteId">{t('Sub-Caste')} <span>{t('(required)')}</span></label>
+                  <SearchableSelect
+                    id="biodata-subCasteId"
+                    name="subCasteId"
+                    value={String(values.subCasteId ?? '')}
+                    options={subCastes}
+                    language={language}
+                    disabled={!casteId}
+                    disabledPlaceholder={t('Select Caste first')}
+                    placeholder={t('Select Sub-Caste')}
+                    searchPlaceholder={t('Search sub-caste…')}
+                    emptyLabel={t('No matching options')}
+                    invalid={Boolean(errors.subCasteId)}
+                    describedBy={errors.subCasteId ? 'biodata-subCasteId-error' : undefined}
+                    onChange={nextSubCasteId => {
+                      setValue('subCasteId', nextSubCasteId, { shouldValidate: true, shouldDirty: true, shouldTouch: true })
+                      if (nextSubCasteId !== 'other') {
+                        setValue('subCasteOther', '', { shouldValidate: false, shouldDirty: true })
+                      }
+                    }}
+                    onBlur={() => { if (casteId) void trigger('subCasteId') }}
+                  />
+                  {(errors.subCasteId || previousIssue) && <p id="biodata-subCasteId-error" role={errors.subCasteId ? 'alert' : undefined} aria-hidden={!errors.subCasteId} style={{ visibility: errors.subCasteId ? 'visible' : 'hidden' }} className="biodata-error">{t(String(errors.subCasteId?.message ?? previousIssue?.message ?? 'Please check this field.'))}</p>}
+                </div>
+              }
+              if (field.name === 'heightFeet') {
+                const inchesField = biodataFields[step].find(item => item.name === 'heightInches')
+                const heightError = errors.heightFeet ?? errors.heightInches
+                const previousHeightIssue = validationIssues.find(issue => issue.field === 'heightFeet' || issue.field === 'heightInches')
+                return <div key="height" className="form-field">
+                  <label htmlFor="biodata-heightFeet">{t('Height')} <span>{t('(optional)')}</span></label>
+                  <div className="grid grid-cols-2 gap-3">
+                    <select {...register('heightFeet')} id="biodata-heightFeet" aria-label={t('Height (Feet)')} aria-invalid={errors.heightFeet ? true : undefined} aria-describedby={heightError ? 'biodata-height-error' : undefined} className="form-control">
+                      <option value="">{t('Feet')}</option>
+                      {field.options?.map(option => <option key={option} value={option}>{t(option)}</option>)}
+                    </select>
+                    <select {...register('heightInches')} id="biodata-heightInches" aria-label={t('Height (Inches)')} aria-invalid={errors.heightInches ? true : undefined} aria-describedby={heightError ? 'biodata-height-error' : undefined} className="form-control">
+                      <option value="">{t('Inches')}</option>
+                      {inchesField?.options?.map(option => <option key={option} value={option}>{t(option)}</option>)}
+                    </select>
+                  </div>
+                  {(heightError || previousHeightIssue) && <p id="biodata-height-error" role={heightError ? 'alert' : undefined} aria-hidden={!heightError} style={{ visibility: heightError ? 'visible' : 'hidden' }} className="biodata-error">{t(String(heightError?.message ?? previousHeightIssue?.message ?? 'Please check this field.'))}</p>}
+                </div>
+              }
               const id = `biodata-${field.name}`
               const previousIssue = validationIssues.find(issue => issue.field === field.name)
               const shared = { ...register(field.name), id, required: field.required, 'aria-invalid': errors[field.name] ? true as const : undefined, 'aria-describedby': [field.name === 'acknowledgement' ? `${id}-hint` : '', errors[field.name] ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined }

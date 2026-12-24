@@ -1,4 +1,4 @@
-﻿import { test, expect, type Page } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 import { readFileSync, writeFileSync } from 'node:fs'
 import sharp from 'sharp'
 import { adultDate, biodataSchema, biodataDefaults, biodataSections, today } from '../src/data/biodata'
@@ -173,7 +173,7 @@ test('schema rejects underage and invalid dates; hidden sensitive values stay ou
   expect(adultDate('2020-01-01')).toBe(false)
   expect(adultDate('2000-02-30')).toBe(false)
   expect(adultDate('1995-01-01')).toBe(true)
-  const values = { ...biodataDefaults, fullName: 'TEST FIXTURE', applicant: 'Bride', location: 'Fictional', mobile: '9876543210', maritalStatus: 'First Marriage', dob: '1995-01-01', occupation: 'Other', declaration: true, declarationDate: today(), acknowledgement: 'TEST FIXTURE', divorceInformation: 'Never export hidden optional values', deathCause: 'Never export this hidden value' }
+  const values = { ...biodataDefaults, fullName: 'TEST FIXTURE', applicant: 'Bride', casteId: 'maratha', subCasteId: '96-kuli-maratha', location: 'Fictional', mobile: '9876543210', maritalStatus: 'First Marriage', dob: '1995-01-01', occupation: 'Other', declaration: true, declarationDate: today(), acknowledgement: 'TEST FIXTURE', divorceInformation: 'Never export hidden optional values', deathCause: 'Never export this hidden value' }
   expect(biodataSchema.safeParse(values).success).toBe(true)
   const preview = JSON.stringify(biodataSections(values, v => v))
   expect(preview).not.toContain('Never export')
@@ -185,7 +185,10 @@ test('schema rejects underage and invalid dates; hidden sensitive values stay ou
 test('widowed, divorced and first-marriage fields follow the selected status', async ({ page }) => {
   await page.goto('/enquiry'); await language(page, 'en')
   for (const [field, value] of Object.entries({ fullName: 'TEST FIXTURE ONLY', location: 'Fictional', mobile: '9876543210' })) await page.locator(`#biodata-${field}`).fill(value)
-  await page.locator('#biodata-applicant').selectOption('Bride'); await next(page)
+  await page.locator('#biodata-applicant').selectOption('Bride')
+  await page.locator('#biodata-casteId').click(); await page.getByRole('option', { name: 'Maratha', exact: true }).click()
+  await page.locator('#biodata-subCasteId').click(); await page.getByRole('option', { name: '96 Kuli Maratha', exact: true }).click()
+  await next(page)
   await page.locator('#biodata-maritalStatus').selectOption('Widowed')
   await expect(page.locator('#biodata-deathYear, #biodata-deathCause')).toHaveCount(2)
   await expect(page.locator('#biodata-divorceInformation')).toHaveCount(0)

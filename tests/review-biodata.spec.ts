@@ -15,6 +15,10 @@ for (const language of ['en','mr'] as const) for (const mobile of [false,true]) 
   const name=language==='en'?'Synthetic Test Applicant':'नमुना अर्जदार चाचणी';
   await page.locator('#biodata-fullName').fill(name);
   await page.locator('#biodata-applicant').selectOption('Bride');
+  await page.locator('#biodata-casteId').click();
+  await page.getByRole('option',{name:language==='en'?'Maratha':'मराठा',exact:true}).click();
+  await page.locator('#biodata-subCasteId').click();
+  await page.getByRole('option',{name:language==='en'?'96 Kuli Maratha':'९६ कुळी मराठा',exact:true}).click();
   await page.locator('#biodata-location').fill('Synthetic location');
   await page.locator('#biodata-mobile').fill('9876543210');await submit();
   await page.locator('#biodata-maritalStatus').selectOption('First Marriage');await submit();
