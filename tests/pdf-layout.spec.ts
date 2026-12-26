@@ -7,7 +7,7 @@ for(const language of ['en','mr'] as const) for(const long of [false,true]) test
  const values={...biodataDefaults};
  for(const field of biodataFields.flat()) values[field.name]=field.options?.[0] ?? `Sample ${field.name}`;
  Object.assign(values,{fullName:language==='en'?'Synthetic Test Applicant':'नमुना अर्जदार चाचणी',applicant:'Bride',casteId:'maratha',casteOther:'',subCasteId:'96-kuli-maratha',subCasteOther:'',mobile:'9876543210',email:'fixture@example.test',dob:'1995-01-01',heightFeet:'5 ft',heightInches:'7 in',childrenCount:'2',maritalStatus:'Divorced',children:'Yes',occupation:'Employment',birthTime:'10:30',declarationDate:today(),declaration:true});
- values.acknowledgement=values.fullName;
+ values.formFilledBy=values.fullName; values.relationship='Father';
  if(long) {values.familyBackground=('Detailed synthetic family information. '.repeat(80))+'FAMILY END';values.expectations=('Detailed synthetic expectations. '.repeat(80))+'EXPECTATIONS END'}
  const download=page.waitForEvent('download');
  const rendered=await page.evaluate(async({values,language,mr})=>{
@@ -79,7 +79,8 @@ for(const language of ['en','mr'] as const) test(`categorized bilingual fields, 
  await next();
  // Step 7: Photo & declaration
  await page.locator('#biodata-declarationDate').fill(today());
- await page.locator('#biodata-acknowledgement').fill(name);
+ await page.locator('#biodata-formFilledBy').fill(name);
+ await page.locator('#biodata-relationship').selectOption('Father');
  await page.locator('input[name="declaration"]').check();
  await next();
  // Review shows all fields in the active language
@@ -92,7 +93,7 @@ for(const language of ['en','mr'] as const) test(`categorized bilingual fields, 
  }
  // Submit consent & verify PDF download succeeds
  await page.locator('input[name="sharingConsent"]').check();
- await page.evaluate(()=>{document.addEventListener('click',e=>{if((e.target as Element).closest('a')?.href.startsWith('mailto:'))e.preventDefault()},true)});
+ await page.route('**/api/enquiry', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ accepted: true }) }));
  const download=page.waitForEvent('download');
  await page.getByRole('button',{name:language==='mr'?mr['Submit']:'Submit',exact:true}).click();
  const pdfPath=`artifacts/categorized-fields-${language}.pdf`;
@@ -123,14 +124,15 @@ test('Other caste and sub-caste custom inputs, validation and database IDs', asy
  await page.locator('#biodata-occupation').selectOption('Other'); await next();
  await next();
  await page.locator('#biodata-declarationDate').fill(today());
- await page.locator('#biodata-acknowledgement').fill('Other Caste Fixture');
+ await page.locator('#biodata-formFilledBy').fill('Other Caste Fixture');
+ await page.locator('#biodata-relationship').selectOption('Father');
  await page.locator('input[name="declaration"]').check();
  await next();
  const preview=page.locator('.biodata-preview');
  await expect(preview).toContainText('Other: Custom Community');
  await expect(preview).toContainText('Other: Custom Sub-Community');
  // Verify schema and database payload structure with caste_id & sub_caste_id
- const parsed=biodataSchema.safeParse({...biodataDefaults,fullName:'Test User',applicant:'Groom',casteId:'maratha',subCasteId:'other',subCasteOther:'Custom Sub',location:'Pune',mobile:'9876543210',maritalStatus:'First Marriage',dob:'1994-06-15',occupation:'Other',declaration:true,declarationDate:today(),acknowledgement:'Test User'});
+ const parsed=biodataSchema.safeParse({...biodataDefaults,fullName:'Test User',applicant:'Groom',casteId:'maratha',subCasteId:'other',subCasteOther:'Custom Sub',location:'Pune',mobile:'9876543210',maritalStatus:'First Marriage',dob:'1994-06-15',occupation:'Other',declaration:true,declarationDate:today(),formFilledBy:'Test User',relationship:'Father'});
  expect(parsed.success).toBe(true);
  const payload=biodataDatabasePayload({...biodataDefaults,casteId:'maratha',subCasteId:'other',subCasteOther:'Custom Sub'});
  expect(payload.caste_id).toBe('maratha');

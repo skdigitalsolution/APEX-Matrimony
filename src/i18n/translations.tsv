@@ -213,7 +213,7 @@ Diet	आहार
 Vegetarian	शाकाहारी
 Non-Vegetarian	मांसाहारी
 Other	इतर
-Unknown	माहीत नाही
+Unknown	माहिती नाही
 Not applicable	लागू नाही
 Habits or addictions	सवयी किंवा व्यसन
 Zodiac Sign	रास
@@ -278,8 +278,6 @@ Family information	कुटुंबाची माहिती
 Information about children	अपत्यांविषयी माहिती
 Family background	कौटुंबिक पार्श्वभूमी
 Partner expectations	जोडीदाराविषयी अपेक्षा
-Declaration date	घोषणेची तारीख
-Typed name as acknowledgement	मान्यता म्हणून टाईप केलेले संपूर्ण नाव
 Enquiry progress	चौकशी अर्जाची प्रगती
 Matrimonial biodata form	विवाहविषयक माहितीचा अर्ज
 Step	टप्पा
@@ -291,7 +289,6 @@ Replace photograph	छायाचित्र बदला
 Remove photograph	छायाचित्र काढा
 Select an option	पर्याय निवडा
 I declare that the information provided is true and accurate to the best of my knowledge.	मी दिलेली माहिती माझ्या माहितीनुसार खरी व योग्य आहे.
-A typed name is an acknowledgement, not a verified digital signature.	टाईप केलेले नाव ही माहिती मान्य असल्याची नोंद आहे; ती प्रमाणित डिजिटल स्वाक्षरी नाही.
 Complete biodata preview	संपूर्ण माहितीचे पूर्वदृश्य
 Not provided	माहिती दिलेली नाही
 Edit	बदल करा
@@ -320,7 +317,6 @@ Enter a whole number between 1 and 30.	१ ते ३० दरम्यान �
 Enter a valid past or current year.	चालू किंवा मागील वैध वर्ष लिहा.
 Please accept the declaration.	कृपया घोषणेला मान्यता द्या.
 Enter a valid date that is not in the future.	आजची किंवा मागील वैध तारीख लिहा.
-Type your full name to acknowledge the declaration.	घोषणेला मान्यता देण्यासाठी तुमचे संपूर्ण नाव तसेच टाईप करा.
 Choose a JPEG, PNG or WebP image.	JPEG, PNG किंवा WebP प्रकारचे छायाचित्र निवडा.
 Choose an image smaller than 3 MB.	३ एमबीपेक्षा लहान छायाचित्र निवडा.
 This image could not be read. Choose a valid image up to 6000 pixels per side.	हे छायाचित्र उघडता आले नाही. प्रत्येक बाजूला कमाल ६००० पिक्सेल असलेले वैध छायाचित्र निवडा.
@@ -458,7 +454,7 @@ Gana	गण
 Dev	देव
 Manushya	मनुष्य
 Rakshasa	राक्षस
-Varna	वर्ण (पत्रिका)
+Varna	वर्ण
 Brahmin	ब्राह्मण
 Kshatriya	क्षत्रिय
 Vaishya	वैश्य
@@ -525,3 +521,68 @@ Choose a caste.	कृपया जात निवडा.
 Choose a sub-caste.	कृपया पोटजात निवडा.
 Enter your caste.	कृपया तुमची जात लिहा.
 Enter your sub-caste.	कृपया तुमची पोटजात लिहा.
+Date	दिनांक
+Full Name of Person Filling the Form	अर्ज भरणाऱ्या व्यक्तीचे संपूर्ण नाव
+Relationship with Applicant	उमेदवाराशी असलेले नाते
+Specify Relationship	नाते नमूद करा
+Form Filled By	अर्ज भरणारी व्यक्ती
+Relationship	नाते
+Self	स्वतः
+Father	वडील
+Mother	आई
+Brother	भाऊ
+Sister	बहीण
+Uncle	काका
+Maternal Uncle	मामा
+Aunt	काकू
+Guardian	पालक
+Relative	नातेवाईक
+Prepare your biodata on this device. On submission, your PDF and enquiry details are sent by email to Apex Bhagya. Optional sensitive details may be left blank.	तुमचे माहितीपत्रक या उपकरणावर तयार करा. सादर केल्यावर तुमची पीडीएफ आणि चौकशीचा तपशील ईमेलद्वारे एपेक्स भाग्यला पाठवला जाईल. संवेदनशील ऐच्छिक माहिती रिकामी ठेवू शकता.
+Submit emails your biodata PDF automatically to Apex Bhagya and downloads a copy for you.	सादर करा दाबल्यावर तुमचे माहितीपत्रक पीडीएफ आपोआप ईमेलद्वारे एपेक्स भाग्यला पाठवले जाईल आणि तुमच्यासाठी एक प्रत डाउनलोड होईल.
+I consent to emailing my biodata PDF, the form filler’s name and relationship to Apex Bhagya after reviewing them.	तपासणी केल्यानंतर माझे माहितीपत्रक पीडीएफ, अर्ज भरणाऱ्या व्यक्तीचे नाव आणि नाते ईमेलद्वारे एपेक्स भाग्यला पाठवण्यास मी संमती देत आहे.
+Enquiry submitted. Your PDF has been downloaded and accepted for email delivery.	चौकशी सादर झाली आहे. तुमची पीडीएफ डाउनलोड झाली असून ईमेल पाठवण्यासाठी स्वीकारली गेली आहे.
+Your enquiry could not be submitted. Please try again. Your information is still available in this form.	तुमची चौकशी सादर करता आली नाही. कृपया पुन्हा प्रयत्न करा. तुमची माहिती या अर्जात उपलब्ध आहे.
+Submitting…	सादर करत आहे…
+JPEG, PNG or WebP, up to 3 MB. Included in your preview and submitted PDF. Maximum 6000 pixels per side.	JPEG, PNG किंवा WebP, कमाल ३ एमबी. पूर्वदृश्य आणि सादर केलेल्या पीडीएफमध्ये समाविष्ट होते. प्रत्येक बाजूला कमाल ६००० पिक्सेल.
+Upload Kundli / Horoscope	कुंडली / जन्मपत्रिका अपलोड करा
+PDF, JPG, JPEG, PNG or WebP, up to 5 MB. Appended to your biodata PDF and emailed only after submission and consent.	PDF, JPG, JPEG, PNG किंवा WebP, कमाल ५ एमबी. तुमच्या माहितीपत्रक पीडीएफच्या शेवटी जोडले जाईल आणि सादर केल्यानंतर व संमती दिल्यानंतरच ईमेलने पाठवले जाईल.
+Choose Kundli file	कुंडलीची फाइल निवडा
+Replace Kundli	कुंडली बदला
+Remove Kundli	कुंडली काढा
+Selected Kundli preview	निवडलेल्या कुंडलीचे पूर्वदृश्य
+Checking Kundli file…	कुंडलीची फाइल तपासत आहे…
+Choose a PDF, JPG, JPEG, PNG or WebP Kundli file.	कुंडलीसाठी PDF, JPG, JPEG, PNG किंवा WebP फाइल निवडा.
+Choose a non-empty Kundli file no larger than 5 MB.	कुंडलीसाठी रिकामी नसलेली आणि कमाल ५ एमबीची फाइल निवडा.
+This Kundli file could not be read. Choose a valid, unprotected PDF or image.	कुंडलीची ही फाइल वाचता आली नाही. वैध, पासवर्ड नसलेली पीडीएफ किंवा प्रतिमा निवडा.
+Your Kundli will be appended after the biodata pages.	तुमची कुंडली माहितीपत्रकाच्या पानांनंतर जोडली जाईल.
+The combined PDF is too large. Please choose a smaller Kundli file.	एकत्रित पीडीएफ खूप मोठी आहे. कृपया कुंडलीची लहान फाइल निवडा.
+Charan	चरण
+Karan	करण
+Yoni	योनी
+Bava	बव
+Balava	बालव
+Kaulava	कौलव
+Taitila	तैतिल
+Gara	गर
+Vanija	वणिज
+Vishti	विष्टि
+Shakuni	शकुनी
+Chatushpada	चतुष्पाद
+Naga	नाग
+Kimstughna	किंस्तुघ्न
+Horse	घोडा
+Elephant	हत्ती
+Sheep	मेंढा
+Serpent	सर्प
+Dog	कुत्रा
+Cat	मांजर
+Rat	उंदीर
+Cow	गाय
+Buffalo	म्हैस
+Tiger	वाघ
+Deer	हरिण
+Monkey	माकड
+Mongoose	मुंगूस
+Lion	सिंह
+Please upload a single-page Kundli PDF.	कृपया एका पानाची कुंडली पीडीएफ अपलोड करा.
+Single-page PDF, JPG, JPEG, PNG or WebP, up to 5 MB. Appended to your biodata PDF and emailed only after submission and consent.	एका पानाची PDF, JPG, JPEG, PNG किंवा WebP, कमाल ५ एमबी. तुमच्या माहितीपत्रक पीडीएफच्या शेवटी जोडले जाईल आणि सादर केल्यानंतर व संमती दिल्यानंतरच ईमेलने पाठवले जाईल.

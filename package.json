@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
+    "start:email": "node --env-file-if-exists=.env server/index.mjs",
+    "test:email": "node --test server/enquiry.test.mjs",
     "build": "tsc -b && vite build",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc -b",
@@ -15,6 +17,7 @@
     "framer-motion": "^15.0.3",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.95.0",
+    "pdf-lib": "^1.17.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.94.0",

@@ -31,6 +31,10 @@
 .enquiry-editorial .button:active:not(:disabled) { transform: scale(.98); }
 .enquiry-editorial .button:disabled { opacity: .45; }
 .enquiry-editorial .photo-selection { border: 1px dashed #d4b16a; background: var(--color-ivory); padding: 20px; border-radius: 8px; margin-bottom: 24px; }
+.kundli-preview { margin-top: 16px; }
+.kundli-preview img, .kundli-review-image { display: block; max-width: 100%; width: auto; max-height: 320px; object-fit: contain; border: 1px solid #e7dbd0; border-radius: 6px; background: white; }
+.kundli-filename { overflow-wrap: anywhere; margin-top: 12px; }
+.kundli-review h3 { margin-bottom: 12px; }
 .enquiry-mobile-progress { display: none; }
 @media (width < 1024px) { .enquiry-sidebar ol { padding-inline: 16px; } .enquiry-sidebar li { gap: 9px; font-size: 12px; } .enquiry-editorial .biodata-shell { padding: 24px; } }
 @media (width < 768px) {

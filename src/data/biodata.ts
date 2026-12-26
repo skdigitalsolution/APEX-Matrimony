@@ -43,6 +43,9 @@ export const biodataFields: FieldDefinition[][] = [
   [
     { name: 'zodiac', label: 'Zodiac Sign', type: 'select', options: ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces', ...optionalChoices] },
     { name: 'nakshatra', label: 'Nakshatra', type: 'select', options: ['Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashira', 'Ardra', 'Punarvasu', 'Pushya', 'Ashlesha', 'Magha', 'Purva Phalguni', 'Uttara Phalguni', 'Hasta', 'Chitra', 'Swati', 'Vishakha', 'Anuradha', 'Jyeshtha', 'Mula', 'Purva Ashadha', 'Uttara Ashadha', 'Shravana', 'Dhanishta', 'Shatabhisha', 'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati', ...optionalChoices] },
+    { name: 'charan', label: 'Charan', type: 'select', options: ['1', '2', '3', '4', 'Unknown'] },
+    { name: 'karan', label: 'Karan', type: 'select', options: ['Bava', 'Balava', 'Kaulava', 'Taitila', 'Gara', 'Vanija', 'Vishti', 'Shakuni', 'Chatushpada', 'Naga', 'Kimstughna', 'Unknown'] },
+    { name: 'yoni', label: 'Yoni', type: 'select', options: ['Horse', 'Elephant', 'Sheep', 'Serpent', 'Dog', 'Cat', 'Rat', 'Cow', 'Buffalo', 'Tiger', 'Deer', 'Monkey', 'Mongoose', 'Lion', 'Unknown'] },
     { name: 'nadi', label: 'Nadi', type: 'select', options: ['Aadi', 'Madhya', 'Antya', ...optionalChoices] },
     { name: 'gana', label: 'Gana', type: 'select', options: ['Dev', 'Manushya', 'Rakshasa', ...optionalChoices] },
     { name: 'varna', label: 'Varna', type: 'select', options: ['Brahmin', 'Kshatriya', 'Vaishya', 'Shudra', ...optionalChoices] },
@@ -68,7 +71,12 @@ export const biodataFields: FieldDefinition[][] = [
     { name: 'familyBackground', label: 'Family background', type: 'textarea' },
     { name: 'expectations', label: 'Partner expectations', type: 'textarea' },
   ],
-  [{ name: 'declarationDate', label: 'Declaration date', type: 'date', required: true }, { name: 'acknowledgement', label: 'Typed name as acknowledgement', required: true }],
+  [
+    { name: 'declarationDate', label: 'Date', type: 'date', required: true },
+    { name: 'formFilledBy', label: 'Full Name of Person Filling the Form', required: true },
+    { name: 'relationship', label: 'Relationship with Applicant', type: 'select', options: ['Self', 'Father', 'Mother', 'Brother', 'Sister', 'Uncle', 'Maternal Uncle', 'Aunt', 'Guardian', 'Relative', 'Other'], required: true },
+    { name: 'relationshipOther', label: 'Specify Relationship', required: true, when: v => v.relationship === 'Other' },
+  ],
 ]
 export const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
 export function validDate(value: string) {
@@ -120,8 +128,6 @@ export const biodataSchema = z.object(shape).superRefine((values, ctx) => {
   if (values.maritalStatus === 'Widowed' && values.deathYear && (!/^\d{4}$/.test(String(values.deathYear)) || Number(values.deathYear) < 1900 || Number(values.deathYear) > new Date().getFullYear())) error('deathYear', 'Enter a valid past or current year.')
   if (!values.declaration) error('declaration', 'Please accept the declaration.')
   if (!validDate(String(values.declarationDate)) || String(values.declarationDate) > today()) error('declarationDate', 'Enter a valid date that is not in the future.')
-  const normalize = (v: string | boolean) => String(v).trim().replace(/\s+/g, ' ').normalize('NFC').toLocaleLowerCase()
-  if (normalize(values.acknowledgement) !== normalize(values.fullName)) error('acknowledgement', 'Type your full name to acknowledge the declaration.')
 })
 
 export function biodataSections(values: BiodataValues, t: <T>(value: T) => T, language?: Language) {
@@ -143,6 +149,16 @@ export function biodataSections(values: BiodataValues, t: <T>(value: T) => T, la
           label: t('Sub-Caste'),
           value: formatSubCasteLabel(String(values.casteId ?? '').trim(), String(values.subCasteId ?? '').trim(), String(values.subCasteOther ?? ''), resolvedLanguage, t),
         })
+        continue
+      }
+      if (field.name === 'relationshipOther') continue
+      if (field.name === 'formFilledBy') {
+        rows.push({ label: t('Form Filled By'), value: String(values.formFilledBy ?? '').trim() || t('Not provided') })
+        continue
+      }
+      if (field.name === 'relationship') {
+        const relationship = String(values.relationship ?? '').trim()
+        rows.push({ label: t('Relationship'), value: relationship === 'Other' ? String(values.relationshipOther ?? '').trim() || t('Not provided') : relationship ? t(relationship) : t('Not provided') })
         continue
       }
       if (field.name === 'heightInches') continue

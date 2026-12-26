@@ -2,6 +2,8 @@ import type { BiodataValues } from '../data/biodata'
 import { biodataSections } from '../data/biodata'
 import type { Language, Translate } from '../i18n/context'
 import { assetUrl } from './assetUrl'
+import { biodataFilename } from './biodataFilename'
+import type { KundliUpload } from './kundli'
 
 async function loadBrandLogo(): Promise<HTMLImageElement | null> {
   try {
@@ -16,7 +18,7 @@ async function loadBrandLogo(): Promise<HTMLImageElement | null> {
 
 // Native browser text shaping preserves Devanagari conjuncts, matras and word spacing.
 // The PDF contains rendered page images; it never sends data to a rendering service.
-export async function downloadBiodata(values: BiodataValues, photo: string | null, language: Language, t: Translate) {
+export async function createBiodataPdf(values: BiodataValues, photo: string | null, language: Language, t: Translate, kundli: KundliUpload | null = null) {
   const [{ jsPDF }, brandLogo] = await Promise.all([
     import('jspdf'),
     loadBrandLogo(),
@@ -109,7 +111,7 @@ export async function downloadBiodata(values: BiodataValues, photo: string | nul
       }
       y += 5
     }
-    for (const paragraph of ['I declare that the information provided is true and accurate to the best of my knowledge.', 'A typed name is an acknowledgement, not a verified digital signature.']) {
+    for (const paragraph of ['I declare that the information provided is true and accurate to the best of my knowledge.']) {
       ctx!.font = font(); const lines = wrap(t(paragraph), right - left); ensure(lines.length * 15 + 12)
       ctx!.font = font(); ctx!.fillStyle = '#29221f'; draw(lines, left, y); y += lines.length * 15 + 12
     }
@@ -117,12 +119,28 @@ export async function downloadBiodata(values: BiodataValues, photo: string | nul
     pdf.setProperties({ title: t('Matrimonial biodata'), creator: 'Apex Bhagya', subject: t('Privately prepared biodata') })
     for (const [index, item] of pages.entries()) {
       item.ctx.fillStyle = '#71635d'; item.ctx.font = font(11)
-      item.ctx.fillText(`${t('Prepared locally. Not submitted.')} · ${index + 1} / ${pages.length}`, left, 1070)
+      item.ctx.fillText(`${t('Matrimonial enquiry')} · ${index + 1} / ${pages.length}`, left, 1070)
       if (index) pdf.addPage()
       pdf.addImage(item.canvas.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0, pdf.internal.pageSize.getWidth(), pdf.internal.pageSize.getHeight())
     }
-    pdf.save(`apex-biodata-${language}.pdf`)
+    const biodata = pdf.output('blob')
+    const blob = kundli ? await (await import('./kundli')).appendKundli(biodata, kundli) : biodata
+    if (blob.size > 10 * 1024 * 1024) throw new Error('The combined PDF is too large. Please choose a smaller Kundli file.')
+    return { blob, filename: biodataFilename(String(values.fullName ?? '')) }
   } finally { pages.forEach(({ canvas }) => { canvas.width = 0; canvas.height = 0 }) }
+}
+
+export async function downloadBiodata(values: BiodataValues, photo: string | null, language: Language, t: Translate, kundli: KundliUpload | null = null) {
+  const document = await createBiodataPdf(values, photo, language, t, kundli)
+  saveBiodataPdf(document)
+}
+
+export function saveBiodataPdf(pdf: { blob: Blob; filename: string }) {
+  const url = URL.createObjectURL(pdf.blob)
+  const link = document.createElement('a')
+  link.href = url; link.download = pdf.filename
+  document.body.appendChild(link); link.click(); link.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
 

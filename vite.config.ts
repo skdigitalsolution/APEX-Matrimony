@@ -41,6 +41,7 @@ function withMeta(html: string, meta: PageMeta, image?: HomeImage | null, mobile
 
 export default defineConfig({
   base: '/',
+  server: { proxy: { '/api/enquiry': 'http://127.0.0.1:3001' } },
   build: {
     rolldownOptions: { output: { codeSplitting: { groups: [
       { name: 'react-vendor', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 2 },

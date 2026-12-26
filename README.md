@@ -190,3 +190,13 @@ The revised brief adds a private seven-step `/enquiry` form and English/Marathi 
 See [complete revised report, screenshots and PDF samples](docs/revised-phase08-report.md) and [field inventory/client requirements](docs/matrimonial-form-requirements.md). All 121 browser tests, production build, lint and TypeScript checks pass. Built-site smoke passes 28 combinations and both PDF exports. Phase 09 has not started.
 
 To update translations, edit `src/i18n/translations.tsv` and run `node scripts/build-translations.mjs`. To run built-site checks, build and start `npm run preview -- --port 4173 --strictPort`, then run `node scripts/smoke-revised-phase08.mjs`. All screenshots/PDFs labelled test or fixture use fictional data only.
+
+## Automatic enquiry email
+
+The matrimonial enquiry Submit flow now calls a server endpoint to email the PDF
+to the configured owner and downloads the same attachment locally. Filenames use
+the applicant's full name; the PDF and email include the form filler's name and
+relationship. See [email setup](docs/enquiry-email.md) for server credentials,
+Node requirements, development commands and production routing. This supersedes
+the historical manual attachment flows described above. Static deployment alone
+does not activate email sending. Run `npm run test:email` for backend checks.

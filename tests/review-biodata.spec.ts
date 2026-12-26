@@ -6,6 +6,11 @@ for (const language of ['en','mr'] as const) for (const mobile of [false,true]) 
  test(`review latest inputs, date, consent and PDF ${language} ${mobile ? 'touch' : 'desktop'}`, async ({browser}) => {
   const context=await browser.newContext({ viewport:{width:mobile?390:1440,height:960}, hasTouch:mobile, isMobile:mobile, reducedMotion:'no-preference' });
   const page=await context.newPage();
+  const submissions: { body: Record<string, string>; key: string | undefined }[]=[];
+  await page.route('**/api/enquiry', async route=>{
+    submissions.push({body:route.request().postDataJSON(),key:route.request().headers()['idempotency-key']});
+    await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({accepted:submissions.length>1})});
+  });
   const errors:string[]=[];
   page.on('pageerror',error=>errors.push(error.message));
   page.on('console',message=>{if(message.type()==='error')errors.push(message.text())});
@@ -24,16 +29,31 @@ for (const language of ['en','mr'] as const) for (const mobile of [false,true]) 
   await page.locator('#biodata-maritalStatus').selectOption('First Marriage');await submit();
   await page.locator('#biodata-dob').fill('1995-01-01');await submit();await submit();
   await page.locator('#biodata-occupation').selectOption('Other');await submit();await submit();
-  await page.locator('#biodata-acknowledgement').fill(name);
+  await page.locator('#biodata-formFilledBy').fill(name);
+  await page.locator('#biodata-relationship').selectOption('Father');
   await page.locator('input[name="declaration"]').check();
   await submit();
   await expect(page.locator('#biodata-declarationDate')).toBeFocused();
   await expect(page.locator('#biodata-declarationDate')).toHaveAttribute('aria-invalid','true');
   await expect(page.locator('.biodata-validation-summary')).toBeVisible();
   await page.locator('#biodata-declarationDate').fill(today());
-  await page.locator('#biodata-acknowledgement').fill('  '+name.toUpperCase().replaceAll(' ','   ')+'  ');
+  await expect(page.locator('label[for="biodata-declarationDate"]')).toContainText(language==='en'?'Date':mr['Date']);
+  await expect(page.locator('#biodata-acknowledgement')).toHaveCount(0);
+  await page.locator('#biodata-relationship').selectOption('Other');
+  await submit();
+  await expect(page.locator('#biodata-relationshipOther')).toBeFocused();
+  await expect(page.locator('#biodata-relationshipOther')).toHaveAttribute('aria-invalid','true');
+  await page.locator('#biodata-relationshipOther').fill('Family friend');
+  await submit();
+  await expect(page.locator('.biodata-preview')).toContainText('Family friend');
+  await page.locator('.biodata-actions button').first().click();
+  await page.locator('#biodata-formFilledBy').fill('Roshan Pawar');
+  await page.locator('#biodata-relationship').selectOption('Father');
   await submit();
   await expect(page.locator('.biodata-preview')).toBeVisible();
+  await expect(page.locator('.biodata-preview')).toContainText('Roshan Pawar');
+  await expect(page.locator('.biodata-preview')).toContainText(language==='en'?'Father':mr['Father']);
+  await expect(page.locator('.biodata-preview')).not.toContainText('Family friend');
   await page.screenshot({path:`artifacts/review-${language}-${mobile?'touch':'desktop'}-preview.png`,fullPage:true});
   await expect(page.getByRole('button',{name:language==='mr'?mr['Download Biodata PDF']:'Download Biodata PDF',exact:true})).toHaveCount(0);
   const submitLabel=language==='mr'?mr['Submit']:'Submit';
@@ -41,22 +61,25 @@ for (const language of ['en','mr'] as const) for (const mobile of [false,true]) 
   await expect(emailSubmit).toBeDisabled();
   await page.locator('input[name="sharingConsent"]').check();
   await expect(emailSubmit).toBeEnabled();
-  await page.evaluate(()=>{
-    document.addEventListener('click',event=>{
-      const target=(event.target as Element).closest('a');
-      if(target?.href.startsWith('mailto:')){event.preventDefault();Object.assign(window,{testEmailDraft:target.href})}
-    },true);
-  });
+  expect(submissions).toHaveLength(0);
+  // A failed request must retain the form and retry the identical attachment/key.
+  await emailSubmit.click();
+  await expect(page.locator('.biodata-preview .biodata-error')).toContainText(language==='en'?'Your enquiry could not be submitted':mr['Your enquiry could not be submitted. Please try again. Your information is still available in this form.']);
+  await expect(page.getByRole('status')).toHaveCount(0);
+  await expect(page.locator('.biodata-preview')).toContainText('Roshan Pawar');
   const submissionPdf=page.waitForEvent('download');
   await emailSubmit.click();
   const pdfPath=`artifacts/email-enquiry-${language}-${mobile?'touch':'desktop'}.pdf`;
-  await (await submissionPdf).saveAs(pdfPath);
+  const download=await submissionPdf;
+  expect(download.suggestedFilename()).toBe(`${name}_Matrimonial_Enquiry.pdf`);
+  await download.saveAs(pdfPath);
   expect(readFileSync(pdfPath).toString('latin1').match(/\/Type \/Page\b/g)).toHaveLength(2);
   await expect(page.getByRole('status')).toBeVisible();
-  const draft=await page.evaluate(()=>(window as typeof window & {testEmailDraft:string}).testEmailDraft);
-  expect(draft).toContain('mailto:Sarojiniwakade94@gmail.com?');
-  expect(decodeURIComponent(draft)).not.toContain(name);
-  expect(draft).not.toContain('9876543210');
+  expect(submissions).toHaveLength(2);
+  expect(submissions[1]).toEqual(submissions[0]);
+  expect(submissions[1].body).toMatchObject({applicantName:name,formFilledBy:'Roshan Pawar',relationship:'Father',relationshipOther:''});
+  expect(Buffer.from(submissions[1].body.pdf,'base64')).toEqual(readFileSync(pdfPath));
+  await expect(emailSubmit).toBeDisabled();
   await page.screenshot({path:`artifacts/email-enquiry-${language}-${mobile?'touch':'desktop'}.png`,fullPage:true});
   await page.locator('input[name="sharingConsent"]').uncheck();
   await expect(emailSubmit).toBeDisabled();
