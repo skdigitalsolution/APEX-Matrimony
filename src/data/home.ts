@@ -63,8 +63,8 @@ export const homeContent = {
   } as Section<ProcessStep>,
   differentiators: { enabled: false, approved: false, eyebrow: 'Why Apex Bhagya', title: 'What makes our approach personal.', image: null as HomeImage | null, items: [] } as Section<Differentiator> & { image: HomeImage | null },
   gallery: {
-    enabled: true, approved: true, eyebrow: 'Wedding inspiration', title: 'Moments that hold meaning.',
-    description: 'An AI-generated editorial collection inspired by Maharashtrian wedding traditions. These illustrative scenes do not depict Apex Bhagya customers or actual client weddings.',
+    enabled: true, approved: true, eyebrow: 'Celebrating Togetherness', title: 'Two Hearts, One Beautiful Beginning.',
+    description: 'Marriage is a beautiful union of two individuals and their families. Rooted in Maharashtrian traditions, shared values and trust, Apex Bhagya accompanies you on your journey towards finding the right life partner.',
     items: [visualAssets['gallery-ceremony'], visualAssets['gallery-nauvari'], visualAssets['gallery-mandap'], visualAssets['gallery-paithani'], visualAssets['gallery-details'], visualAssets['gallery-couple']] as HomeImage[],
   },
   stories: { enabled: false, approved: false, eyebrow: 'Real journeys', title: 'Stories, shared with permission.', items: [] } as Section<Story>,

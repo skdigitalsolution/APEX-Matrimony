@@ -1,4 +1,7 @@
 export const mr: Record<string, string> = {
+  "Celebrating Togetherness": "विवाह संस्कृती",
+  "Two Hearts, One Beautiful Beginning.": "दोन मनांचे मिलन, नव्या नात्याची सुरुवात.",
+  "Marriage is a beautiful union of two individuals and their families. Rooted in Maharashtrian traditions, shared values and trust, Apex Bhagya accompanies you on your journey towards finding the right life partner.": "विवाह म्हणजे केवळ दोन व्यक्तींचे नव्हे, तर दोन कुटुंबांचे सुंदर मिलन. महाराष्ट्रीय परंपरा, संस्कार आणि विश्वास जपत योग्य जीवनसाथी शोधण्याच्या प्रवासात एपेक्स भाग्य तुमच्या सोबत आहे.",
   "APEX": "एपेक्स",
   "Bhagya": "भाग्य",
   "Apex Bhagya": "एपेक्स भाग्य",

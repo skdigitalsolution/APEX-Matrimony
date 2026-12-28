@@ -1,4 +1,7 @@
 export const en: Record<string, string> = {
+  "Celebrating Togetherness": "Celebrating Togetherness",
+  "Two Hearts, One Beautiful Beginning.": "Two Hearts, One Beautiful Beginning.",
+  "Marriage is a beautiful union of two individuals and their families. Rooted in Maharashtrian traditions, shared values and trust, Apex Bhagya accompanies you on your journey towards finding the right life partner.": "Marriage is a beautiful union of two individuals and their families. Rooted in Maharashtrian traditions, shared values and trust, Apex Bhagya accompanies you on your journey towards finding the right life partner.",
   "APEX": "APEX",
   "Bhagya": "Bhagya",
   "Apex Bhagya": "Apex Bhagya",
