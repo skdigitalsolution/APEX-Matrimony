@@ -1,0 +1,9 @@
+﻿.about-offer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.about-offer-card { border: 1px solid #b58a35; background: #650018; color: #fff8ed; padding: clamp(24px, 4vw, 48px); }
+.about-offer-card h2 { color: #fff8ed; font-size: clamp(2rem, 3vw, 3rem); }
+.about-offer-card p { color: #fff8ed; }
+.about-contact-card { border: 1px solid #b58a35; background: #fff8ed; padding: clamp(24px, 4vw, 48px); }
+.about-contact-card h2 { font-size: clamp(2rem, 3vw, 3rem); }
+.about-offer-card + .about-contact-card { margin-top: 20px; }
+.about-offer-grid .about-offer-card + .about-contact-card { margin-top: 0; }
+@media (max-width: 767px) { .about-offer-grid { grid-template-columns: 1fr; } }

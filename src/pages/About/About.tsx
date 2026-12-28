@@ -1,14 +1,14 @@
+﻿import { pageContent } from '../../data/pages'
+import { usePageMeta } from '../../hooks/usePageMeta'
+import { InnerPageHero } from '../../components/sections/InnerPageHero'
+import { ImageTextSection } from '../../components/sections/ImageTextSection'
+import { AboutOfferAndContact } from '../../components/sections/AboutApprovedContent'
+import { Container } from '../../components/ui/Container'
 import { useLanguage } from '../../i18n/useLanguage'
-import { pageContent } from '../../data/pages';
-import { usePageMeta } from '../../hooks/usePageMeta';
-import { InnerPageHero } from '../../components/sections/InnerPageHero';
-import { EditorialContentSection } from '../../components/sections/EditorialContentSection';
-import { ImageTextSection } from '../../components/sections/ImageTextSection';
-import { PageCTA } from '../../components/sections/PageCTA';
-export default function About() {
-    const { t } = useLanguage();
-    const content = pageContent.about;
-    usePageMeta(content.meta);
-    return <><InnerPageHero {...content.hero}/><ImageTextSection id="brand-introduction" title={t(content.introduction.title)} eyebrow={content.introduction.eyebrow} image={content.image}>{""}<p className="editorial-lead">{t(content.introduction.lead)}</p>{t(content.introduction.paragraphs.map(paragraph => <p key={paragraph}>{t(paragraph)}</p>))}{""}</ImageTextSection><EditorialContentSection id="cultural-perspective" {...content.cultural} tone="beige"/>{""}{t([content.philosophy, content.approach].filter(block => block.enabled && block.approved && block.paragraphs.length > 0).map((block, index) => <EditorialContentSection key={block.title} id={`about-principle-${index}`} title={t(block.title)} paragraphs={block.paragraphs}/>))}{""}{t(content.values.enabled && content.values.approved && content.values.items.length > 0 && <EditorialContentSection id="brand-values" title={t(content.values.title)}><dl className="editorial-values">{t(content.values.items.map(item => <div key={item.title}><dt>{t(item.title)}</dt><dd>{t(item.description)}</dd></div>))}</dl></EditorialContentSection>)}{""}<PageCTA {...content.cta}/></>;
-}
 
+export default function About() {
+  const { t } = useLanguage()
+  const content = pageContent.about
+  usePageMeta(content.meta)
+  return <><InnerPageHero signature title="About Us" eyebrow="Apex Bhagya" description="Building meaningful connections for a beautiful future." image={content.hero.image}/><ImageTextSection id="brand-introduction" title="Welcome to Apex Bhagya" image={content.image}><p className="editorial-lead">{t('Building meaningful connections for a beautiful future.')}</p><p className="mt-4">{t('Apex Bhagya is a matrimonial service dedicated to helping individuals and families find suitable life partners. We bring together profiles of Maharashtrian brides and grooms from Hindu communities, including GSB, Maratha and Brahmin communities.')}</p><p className="mt-4">{t('Our matrimonial services support brides and grooms seeking a first marriage, as well as widows, widowers and divorced individuals seeking remarriage, with or without children.')}</p><p className="mt-4">{t('With a focus on traditional values, family relationships and mutual compatibility, we aim to make your matrimonial journey simple and meaningful.')}</p></ImageTextSection><section className="section-space bg-beige/40"><Container><AboutOfferAndContact/></Container></section></>
+}

@@ -10,7 +10,7 @@ export const pageContent = {
   about: {
     meta: { title: 'About Us | Apex Bhagya', description: 'An introduction to Apex Bhagya and a Maharashtrian perspective on tradition, connection and lifelong companionship.' },
     hero: { title: 'About Us', eyebrow: 'Apex Bhagya', description: 'Tradition, connection and the possibility of a beautiful tomorrow.', image: visualAssets['about-banner'] },
-    introduction: { eyebrow: 'The meaning of together', title: 'A new chapter. A shared beginning.', lead: 'A lifelong commitment is also a deeply personal choice.', paragraphs: ['Apex Bhagya is centred on the idea of companionship through a Maharashtrian cultural lens.', 'Shared traditions can create a sense of belonging. Individual hopes, values and perspectives give every new beginning its own meaning.'] },
+    introduction: { eyebrow: 'About Apex Bhagya', title: 'A meaningful beginning, rooted in tradition.', lead: 'Apex Bhagya supports your journey towards finding a life partner, with respect for Maharashtrian traditions, shared values and family.', paragraphs: ['We believe that every new relationship begins with understanding, trust and a thoughtful conversation.'] },
     cultural: { eyebrow: 'A cultural perspective', title: 'Traditions that hold meaning.', paragraphs: ['A wedding marks a beginning, carrying family traditions into a new chapter. The rituals, colours and details of a Maharashtrian celebration tell a story of belonging.', 'That sense of continuity sits alongside something equally personal: the hopes two people bring to a life together.'] },
     philosophy: hiddenBlock('Our philosophy'),
     approach: hiddenBlock('Our approach'),

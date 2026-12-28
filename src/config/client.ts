@@ -12,6 +12,7 @@ export const clientConfig = {
   phone: '9969324544' as string | null,
   whatsapp: null as string | null, // International digits only, without + or spaces.
   email: 'wakadevinash94@gmail.com' as string | null,
+  additionalEmail: 'apexbhagyavadhuvarsuchak94@gmail.com' as string | null,
   officeAddress: null as string | null,
   openingHours: [] as { days: string; hours: string }[],
   googleMapsUrl: null as string | null, // Client-verified Google Maps directions/place link.
