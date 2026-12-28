@@ -104,7 +104,7 @@
   .brand-subtitle { font-size: 0.5625rem; letter-spacing: 0.28em; text-transform: uppercase; margin-top: 0.4rem; }
   .site-header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--color-border); background: var(--color-ivory); }
   .header-row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 84px; }
-  .nav-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.8125rem; color: var(--color-secondary); position: relative; }
+  .nav-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; color: var(--color-secondary); position: relative; }
   .nav-link:hover, .nav-link[aria-current='page'] { color: var(--color-primary); }
   .mobile-panel { overflow-y: auto; max-height: calc(100dvh - 73px); border-top: 1px solid var(--color-border); }
   .mobile-link { display: flex; align-items: center; min-height: 52px; padding: 0.5rem 0; border-bottom: 1px solid var(--color-border); font-family: var(--font-heading); font-size: 1.6rem; }
@@ -411,7 +411,7 @@
 
 
 /* Marathi typography and the private seven-step enquiry. */
-.language-switcher { display: flex; align-items: center; gap: 6px; flex-shrink: 0; font-size: 0.75rem; }
+.language-switcher { display: flex; align-items: center; gap: 6px; flex-shrink: 0; font-size: 0.875rem; }
 .language-switcher button { min-height: 44px; padding: 4px 6px; }
 .language-switcher button[aria-pressed='true'] { color: var(--color-primary); text-decoration: underline; text-underline-offset: 5px; font-weight: 600; }
 html[lang='mr'] h1, html[lang='mr'] h2, html[lang='mr'] h3, html[lang='mr'] h4 { font-family: var(--font-marathi); letter-spacing: 0; line-height: 1.55; }
@@ -421,7 +421,7 @@ html[lang='mr'] h3 { font-size: clamp(1.2rem, 1.1rem + 0.6vw, 1.6rem); }
 html[lang='mr'] .brand-name { font-family: var(--font-marathi); font-size: 1.5rem; line-height: 1.4; letter-spacing: 0; }
 html[lang='mr'] .brand-subtitle { letter-spacing: 0.12em; font-size: 0.6rem; }
 html[lang='mr'] .eyebrow, html[lang='mr'] .hero-eyebrow { letter-spacing: 0.08em; }
-html[lang='mr'] .nav-link { font-size: 0.75rem; }
+html[lang='mr'] .nav-link { font-size: 0.9375rem; }
 .biodata-shell { max-width: 1000px; margin-inline: auto; }
 .biodata-privacy { padding: 1.25rem; border-left: 2px solid var(--color-gold); background: var(--color-beige); font-size: 0.875rem; }
 .biodata-progress { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin: 2rem 0; padding: 0; list-style: none; }
