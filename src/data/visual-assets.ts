@@ -3,7 +3,7 @@ import type { HomeImage } from './home'
 export const visualAssets = {
   "hero-desktop": {
     "src": "images/wedding/hero-desktop.webp",
-    "alt": "AI-generated Maharashtrian couple in burgundy Paithani and ivory attire beneath jasmine garlands",
+    "alt": "Maharashtrian couple in burgundy Paithani and ivory attire beneath jasmine garlands",
     "width": 1920,
     "height": 1080,
     "approved": true,
@@ -32,7 +32,7 @@ export const visualAssets = {
   },
   "hero-mobile": {
     "src": "images/wedding/hero-mobile.webp",
-    "alt": "AI-generated Maharashtrian bride and groom in a softly lit courtyard",
+    "alt": "Maharashtrian bride and groom in a softly lit courtyard",
     "width": 1080,
     "height": 1350,
     "approved": true,
@@ -57,7 +57,7 @@ export const visualAssets = {
   },
   "home-introduction": {
     "src": "images/wedding/home-introduction.webp",
-    "alt": "AI-generated bride wearing an emerald Paithani saree and traditional Maharashtrian jewellery",
+    "alt": "bride wearing an emerald Paithani saree and traditional Maharashtrian jewellery",
     "width": 1000,
     "height": 1200,
     "approved": true,
@@ -82,7 +82,7 @@ export const visualAssets = {
   },
   "closing-cta": {
     "src": "images/wedding/closing-cta.webp",
-    "alt": "AI-generated jasmine flowers and brass lamp in a warm wedding courtyard",
+    "alt": "jasmine flowers and brass lamp in a warm wedding courtyard",
     "width": 1600,
     "height": 700,
     "approved": true,
@@ -111,7 +111,7 @@ export const visualAssets = {
   },
   "about-banner": {
     "src": "images/wedding/about-banner.webp",
-    "alt": "AI-generated traditional courtyard decorated with jasmine flowers",
+    "alt": "traditional courtyard decorated with jasmine flowers",
     "width": 1600,
     "height": 600,
     "approved": true,
@@ -140,7 +140,7 @@ export const visualAssets = {
   },
   "about-editorial": {
     "src": "images/wedding/about-editorial.webp",
-    "alt": "AI-generated couple in traditional nauvari and ivory wedding attire",
+    "alt": "couple in traditional nauvari and ivory wedding attire",
     "width": 1000,
     "height": 1200,
     "approved": true,
@@ -165,7 +165,7 @@ export const visualAssets = {
   },
   "services-banner": {
     "src": "images/wedding/services-banner.webp",
-    "alt": "AI-generated Paithani silk, green glass bangles and jasmine still life",
+    "alt": "Paithani silk, green glass bangles and jasmine still life",
     "width": 1600,
     "height": 600,
     "approved": true,
@@ -194,7 +194,7 @@ export const visualAssets = {
   },
   "process-banner": {
     "src": "images/wedding/process-banner.webp",
-    "alt": "AI-generated floral mandap framed by warm stone columns",
+    "alt": "floral mandap framed by warm stone columns",
     "width": 1600,
     "height": 600,
     "approved": true,
@@ -223,7 +223,7 @@ export const visualAssets = {
   },
   "contact-support": {
     "src": "images/wedding/contact-support.webp",
-    "alt": "AI-generated brass bowl with floating flowers beside a carved wedding doorway",
+    "alt": "brass bowl with floating flowers beside a carved wedding doorway",
     "width": 1000,
     "height": 1200,
     "approved": true,
@@ -248,7 +248,7 @@ export const visualAssets = {
   },
   "gallery-ceremony": {
     "src": "images/wedding/gallery-ceremony.webp",
-    "alt": "AI-generated Maharashtrian wedding scene with an antarpat cloth and mundavalya",
+    "alt": "Maharashtrian wedding scene with an antarpat cloth and mundavalya",
     "width": 1200,
     "height": 800,
     "approved": true,
@@ -273,7 +273,7 @@ export const visualAssets = {
   },
   "gallery-nauvari": {
     "src": "images/wedding/gallery-nauvari.webp",
-    "alt": "AI-generated bridal portrait showing a plum nauvari saree and jasmine bun",
+    "alt": "bridal portrait showing a plum nauvari saree and jasmine bun",
     "width": 900,
     "height": 1200,
     "approved": true,
@@ -298,7 +298,7 @@ export const visualAssets = {
   },
   "gallery-mandap": {
     "src": "images/wedding/gallery-mandap.webp",
-    "alt": "AI-generated jasmine mandap and brass lamps at dusk",
+    "alt": "jasmine mandap and brass lamps at dusk",
     "width": 1200,
     "height": 800,
     "approved": true,
@@ -323,7 +323,7 @@ export const visualAssets = {
   },
   "gallery-paithani": {
     "src": "images/wedding/gallery-paithani.webp",
-    "alt": "AI-generated close-up of Paithani zari, green bangles and traditional jewellery",
+    "alt": "close-up of Paithani zari, green bangles and traditional jewellery",
     "width": 900,
     "height": 1200,
     "approved": true,
@@ -348,7 +348,7 @@ export const visualAssets = {
   },
   "gallery-details": {
     "src": "images/wedding/gallery-details.webp",
-    "alt": "AI-generated brass thali with turmeric, kumkum, betel leaves and jasmine",
+    "alt": "brass thali with turmeric, kumkum, betel leaves and jasmine",
     "width": 1200,
     "height": 800,
     "approved": true,
@@ -373,7 +373,7 @@ export const visualAssets = {
   },
   "gallery-couple": {
     "src": "images/wedding/gallery-couple.webp",
-    "alt": "AI-generated couple in Maharashtrian attire walking through a courtyard",
+    "alt": "couple in Maharashtrian attire walking through a courtyard",
     "width": 1200,
     "height": 800,
     "approved": true,

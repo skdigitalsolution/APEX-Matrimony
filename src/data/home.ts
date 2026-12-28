@@ -37,7 +37,6 @@ export const homeContent = {
     titleLines: ['Where Beautiful', 'Journeys Begin'],
     description: 'Meaningful connections. Lifelong companionship.',
     primary: { label: 'Enquire Now', to: '/enquiry' },
-    footnote: 'Rooted in tradition. Open to a beautiful tomorrow.',
     fallbackLabel: 'The beginning of something meaningful',
     image: visualAssets['hero-desktop'] as HomeImage | null,
     mobileImage: visualAssets['hero-mobile'] as HomeImage | null,

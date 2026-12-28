@@ -8,22 +8,22 @@ const sourceDir = new URL('assets-source/phase06/', root)
 const outputDir = new URL('public/images/wedding/', root)
 await mkdir(outputDir, { recursive: true })
 const plans = [
-  ['hero-desktop', 1920, 1080, 'AI-generated Maharashtrian couple in burgundy Paithani and ivory attire beneath jasmine garlands', 'Home desktop hero', '100vw'],
-  ['hero-mobile', 1080, 1350, 'AI-generated Maharashtrian bride and groom in a softly lit courtyard', 'Dedicated mobile hero', '100vw'],
-  ['home-introduction', 1000, 1200, 'AI-generated bride wearing an emerald Paithani saree and traditional Maharashtrian jewellery', 'Home introduction', '(min-width: 1024px) 470px, (min-width: 768px) 45vw, 100vw'],
-  ['why-choose', 1200, 900, 'AI-generated bridal preparation with jasmine flowers and Paithani silk', 'Why Choose Us — prepared, business claims remain hidden', '50vw'],
-  ['closing-cta', 1600, 700, 'AI-generated jasmine flowers and brass lamp in a warm wedding courtyard', 'Home closing CTA', '100vw'],
-  ['about-banner', 1600, 600, 'AI-generated traditional courtyard decorated with jasmine flowers', 'About hero', '100vw'],
-  ['about-editorial', 1000, 1200, 'AI-generated couple in traditional nauvari and ivory wedding attire', 'About editorial portrait', '(min-width: 768px) 45vw, 100vw'],
-  ['services-banner', 1600, 600, 'AI-generated Paithani silk, green glass bangles and jasmine still life', 'Services banner', '100vw'],
-  ['process-banner', 1600, 600, 'AI-generated floral mandap framed by warm stone columns', 'How It Works banner', '100vw'],
-  ['contact-support', 1000, 1200, 'AI-generated brass bowl with floating flowers beside a carved wedding doorway', 'Contact supporting image', '(min-width: 1024px) 35vw, 100vw'],
-  ['gallery-ceremony', 1200, 800, 'AI-generated Maharashtrian wedding scene with an antarpat cloth and mundavalya', 'Wedding inspiration gallery', '(min-width: 768px) 45vw, 100vw'],
-  ['gallery-nauvari', 900, 1200, 'AI-generated bridal portrait showing a plum nauvari saree and jasmine bun', 'Wedding inspiration gallery', '(min-width: 768px) 30vw, 50vw'],
-  ['gallery-mandap', 1200, 800, 'AI-generated jasmine mandap and brass lamps at dusk', 'Wedding inspiration gallery', '(min-width: 768px) 45vw, 100vw'],
-  ['gallery-paithani', 900, 1200, 'AI-generated close-up of Paithani zari, green bangles and traditional jewellery', 'Wedding inspiration gallery', '(min-width: 768px) 30vw, 50vw'],
-  ['gallery-details', 1200, 800, 'AI-generated brass thali with turmeric, kumkum, betel leaves and jasmine', 'Wedding inspiration gallery', '(min-width: 768px) 45vw, 100vw'],
-  ['gallery-couple', 1200, 800, 'AI-generated couple in Maharashtrian attire walking through a courtyard', 'Wedding inspiration gallery', '(min-width: 768px) 45vw, 100vw'],
+  ['hero-desktop', 1920, 1080, 'Maharashtrian couple in burgundy Paithani and ivory attire beneath jasmine garlands', 'Home desktop hero', '100vw'],
+  ['hero-mobile', 1080, 1350, 'Maharashtrian bride and groom in a softly lit courtyard', 'Dedicated mobile hero', '100vw'],
+  ['home-introduction', 1000, 1200, 'bride wearing an emerald Paithani saree and traditional Maharashtrian jewellery', 'Home introduction', '(min-width: 1024px) 470px, (min-width: 768px) 45vw, 100vw'],
+  ['why-choose', 1200, 900, 'bridal preparation with jasmine flowers and Paithani silk', 'Why Choose Us — prepared, business claims remain hidden', '50vw'],
+  ['closing-cta', 1600, 700, 'jasmine flowers and brass lamp in a warm wedding courtyard', 'Home closing CTA', '100vw'],
+  ['about-banner', 1600, 600, 'traditional courtyard decorated with jasmine flowers', 'About hero', '100vw'],
+  ['about-editorial', 1000, 1200, 'couple in traditional nauvari and ivory wedding attire', 'About editorial portrait', '(min-width: 768px) 45vw, 100vw'],
+  ['services-banner', 1600, 600, 'Paithani silk, green glass bangles and jasmine still life', 'Services banner', '100vw'],
+  ['process-banner', 1600, 600, 'floral mandap framed by warm stone columns', 'How It Works banner', '100vw'],
+  ['contact-support', 1000, 1200, 'brass bowl with floating flowers beside a carved wedding doorway', 'Contact supporting image', '(min-width: 1024px) 35vw, 100vw'],
+  ['gallery-ceremony', 1200, 800, 'Maharashtrian wedding scene with an antarpat cloth and mundavalya', 'Wedding inspiration gallery', '(min-width: 768px) 45vw, 100vw'],
+  ['gallery-nauvari', 900, 1200, 'bridal portrait showing a plum nauvari saree and jasmine bun', 'Wedding inspiration gallery', '(min-width: 768px) 30vw, 50vw'],
+  ['gallery-mandap', 1200, 800, 'jasmine mandap and brass lamps at dusk', 'Wedding inspiration gallery', '(min-width: 768px) 45vw, 100vw'],
+  ['gallery-paithani', 900, 1200, 'close-up of Paithani zari, green bangles and traditional jewellery', 'Wedding inspiration gallery', '(min-width: 768px) 30vw, 50vw'],
+  ['gallery-details', 1200, 800, 'brass thali with turmeric, kumkum, betel leaves and jasmine', 'Wedding inspiration gallery', '(min-width: 768px) 45vw, 100vw'],
+  ['gallery-couple', 1200, 800, 'couple in Maharashtrian attire walking through a courtyard', 'Wedding inspiration gallery', '(min-width: 768px) 45vw, 100vw'],
 ]
 const catalogue = {}
 const rows = []

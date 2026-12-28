@@ -42,7 +42,7 @@ export function HomeGallery() {
     const images = uniqueApprovedImages(content.items);
     if (!content.enabled || !content.approved || images.length === 0)
         return null;
-    return <section className="section-space bg-beige/30" aria-label={t("Maharashtrian wedding gallery")}><Container><SectionHeading eyebrow={content.eyebrow} title={t(content.title)}><p>{t(content.description)}</p></SectionHeading><div className="mt-10"><WeddingGallery images={images}/><p className="mt-4 text-xs text-secondary">{t("An AI-generated editorial collection inspired by Maharashtrian wedding traditions. These illustrative scenes do not depict Apex Bhagya customers or actual client weddings.")}</p></div></Container></section>;
+    return <section className="section-space bg-beige/30" aria-label={t("Maharashtrian wedding gallery")}><Container><SectionHeading eyebrow={content.eyebrow} title={t(content.title)}><p>{t(content.description)}</p></SectionHeading><div className="mt-10"><WeddingGallery images={images}/></div></Container></section>;
 }
 export function HomeStories() {
     const { t } = useLanguage();
