@@ -20,8 +20,6 @@ export const clientConfig = {
   navigation: [
     { label: 'Home', to: '/' },
     { label: 'About Us', to: '/about' },
-    { label: 'Services', to: '/services' },
-    { label: 'How It Works', to: '/how-it-works' },
   ],
 }
 

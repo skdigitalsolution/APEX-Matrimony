@@ -54,7 +54,7 @@ export default defineConfig({
     configResolved(config) { publicBase = config.base },
     transformIndexHtml(html, context) {
       const path = (context.originalUrl ?? context.path).split('?')[0].replace(publicBase, '').replace(/\/$/, '')
-      const page = ({ about: pageContent.about, services: pageContent.services, 'how-it-works': pageContent.howItWorks, contact: pageContent.contact, enquiry: enquiryPageContent } as Record<string, { meta: PageMeta; hero: { image?: HomeImage } }>)[path]
+      const page = ({ about: pageContent.about, contact: pageContent.contact, enquiry: enquiryPageContent } as Record<string, { meta: PageMeta; hero: { image?: HomeImage } }>)[path]
       return page ? withMeta(html, page.meta, page.hero.image) : withMeta(html, homeContent.meta, homeContent.hero.image, homeContent.hero.mobileImage)
     },
     generateBundle: {
@@ -63,7 +63,7 @@ export default defineConfig({
         const entry = bundle['index.html']
         if (!entry || entry.type !== 'asset') return
         const html = String(entry.source)
-        const pages = { about: pageContent.about, services: pageContent.services, 'how-it-works': pageContent.howItWorks, contact: pageContent.contact, enquiry: enquiryPageContent }
+        const pages = { about: pageContent.about, contact: pageContent.contact, enquiry: enquiryPageContent }
         for (const [path, content] of Object.entries(pages)) {
           this.emitFile({ type: 'asset', fileName: `${path}/index.html`, source: withMeta(html, content.meta, 'image' in content.hero ? content.hero.image : undefined) })
         }

@@ -2,8 +2,6 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { RootLayout } from './components/layout/RootLayout';
 import Home from './pages/Home/Home';
 import About from './pages/About/About';
-import Services from './pages/Services/Services';
-import HowItWorks from './pages/HowItWorks/HowItWorks';
 import Enquiry from './pages/Enquiry/Enquiry';
 import NotFound from './pages/NotFound/NotFound';
 import { lazy, Suspense } from 'react';
@@ -17,8 +15,6 @@ export default function App() {
                 <Route element={<RootLayout />}>
                     <Route index element={<Home />} />
                     <Route path="about" element={<About />} />
-                    <Route path="services" element={<Services />} />
-                    <Route path="how-it-works" element={<HowItWorks />} />
                     <Route path="enquiry" element={<Enquiry />} />
                     <Route path="contact" element={<Navigate to="/enquiry" replace />} />
                     {DesignSystem && (
