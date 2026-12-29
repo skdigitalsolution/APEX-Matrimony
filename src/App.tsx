@@ -4,6 +4,7 @@ import Home from './pages/Home/Home';
 import About from './pages/About/About';
 import Enquiry from './pages/Enquiry/Enquiry';
 import NotFound from './pages/NotFound/NotFound';
+import ThankYou from './pages/ThankYou/ThankYou';
 import { lazy, Suspense } from 'react';
 
 const DesignSystem = import.meta.env.DEV ? lazy(() => import('./pages/DesignSystem/DesignSystem')) : null;
@@ -16,6 +17,7 @@ export default function App() {
                     <Route index element={<Home />} />
                     <Route path="about" element={<About />} />
                     <Route path="enquiry" element={<Enquiry />} />
+                    <Route path="thank-you" element={<ThankYou />} />
                     <Route path="contact" element={<Navigate to="/enquiry" replace />} />
                     {DesignSystem && (
                         <Route

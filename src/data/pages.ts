@@ -8,7 +8,7 @@ const hiddenBlock = (title: string): EditorialBlock => ({ enabled: false, approv
 // General editorial framing is draft copy for review, not company history or claims.
 export const pageContent = {
   about: {
-    meta: { title: 'About Us | Apex Bhagya', description: 'An introduction to Apex Bhagya and a Maharashtrian perspective on tradition, connection and lifelong companionship.' },
+    meta: { title: 'About Apex Bhagya | Maharashtrian Matrimonial Services', description: 'Learn about Apex Bhagya and its Maharashtrian matrimonial services for marriage and remarriage.' },
     hero: { title: 'About Us', eyebrow: 'Apex Bhagya', description: 'Tradition, connection and the possibility of a beautiful tomorrow.', image: visualAssets['about-banner'] },
     introduction: { eyebrow: 'About Apex Bhagya', title: 'A meaningful beginning, rooted in tradition.', lead: 'Apex Bhagya supports your journey towards finding a life partner, with respect for Maharashtrian traditions, shared values and family.', paragraphs: ['We believe that every new relationship begins with understanding, trust and a thoughtful conversation.'] },
     cultural: { eyebrow: 'A cultural perspective', title: 'Traditions that hold meaning.', paragraphs: ['A wedding marks a beginning, carrying family traditions into a new chapter. The rituals, colours and details of a Maharashtrian celebration tell a story of belonging.', 'That sense of continuity sits alongside something equally personal: the hopes two people bring to a life together.'] },
@@ -65,7 +65,7 @@ export const enquiryFormContent = {
 
 
 export const enquiryPageContent = {
-  meta: { title: 'Matrimonial enquiry | Apex Bhagya', description: 'Prepare your matrimonial biodata privately, review it and download a PDF on your own device.' },
+  meta: { title: 'Free Matrimonial Registration 2027 | Apex Bhagya', description: 'Register with Apex Bhagya for free matrimonial services in 2027. Prepare and review your biodata online.' },
   hero: { title: 'Matrimonial enquiry', eyebrow: 'Your next chapter', description: 'Prepare your biodata, at your own pace.' },
 }
 

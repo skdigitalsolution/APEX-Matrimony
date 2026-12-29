@@ -27,8 +27,8 @@ export type Testimonial = { quote: string; attribution: string; approved: boolea
 // No services, claims, workflows, reviews or FAQ answers are inferred from drafts.
 export const homeContent = {
   meta: {
-    title: 'Apex Bhagya | Where Beautiful Journeys Begin',
-    description: 'Discover Apex Bhagya, an informational matrimonial website inspired by Maharashtrian traditions, meaningful connections and lifelong companionship.',
+    title: 'Apex Bhagya | Marathi Matrimony & Free Registration 2027',
+    description: 'Find a suitable life partner with Apex Bhagya, a Maharashtrian matrimonial service. Free matrimonial registration for 2027.',
   },
   hero: {
     enabled: true,

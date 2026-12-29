@@ -1,5 +1,6 @@
 import { enquiryPageContent } from '../../data/pages'
 import { useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { motion } from 'framer-motion'
@@ -20,6 +21,7 @@ import './enquiry.css'
 
 export default function Enquiry() {
   const { language, t } = useLanguage()
+  const navigate = useNavigate()
   const reduced = useReducedMotionPreference()
   const [step, setStep] = useState(0)
   const [review, setReview] = useState(false)
@@ -145,7 +147,9 @@ export default function Enquiry() {
         const attempt = submissionAttempt.current
         await submitBiodata(data, attempt.pdf.blob, language, attempt.id)
         setSubmittedSignature(currentSignature)
-        saveBiodataPdf(attempt.pdf)
+        try { saveBiodataPdf(attempt.pdf) } catch { /* Email was accepted even if the local download fails. */ }
+        clear()
+        navigate('/thank-you', { replace: true, state: { submissionAccepted: true } })
       }, invalid => {
         const firstStep = biodataFields.findIndex(fields => fields.some(field => invalid[field.name]))
         setReview(false); setStep(firstStep < 0 ? 6 : firstStep); focusHeading()
