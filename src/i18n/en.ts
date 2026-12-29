@@ -11,7 +11,7 @@ export const en: Record<string, string> = {
   "Thank You!": "Thank You!",
   "SUPER DHAMAKA 2027 ✦ FREE MATRIMONIAL REGISTRATION ↗": "SUPER DHAMAKA 2027 ✦ FREE MATRIMONIAL REGISTRATION ↗",
   "Our matrimonial services support brides and grooms seeking a first marriage, as well as widows, widowers and divorced individuals seeking remarriage, with or without children.": "Our matrimonial services support brides and grooms seeking a first marriage, as well as widows, widowers and divorced individuals seeking remarriage, with or without children.",
-  "Apex Bhagya is a matrimonial service dedicated to helping individuals and families find suitable life partners. We bring together profiles of Maharashtrian brides and grooms from Hindu communities, including GSB, Maratha and Brahmin communities.": "Apex Bhagya is a matrimonial service dedicated to helping individuals and families find suitable life partners. We bring together profiles of Maharashtrian brides and grooms from Hindu communities, including GSB, Maratha and Brahmin communities.",
+  "Apex Bhagya is a matrimonial service dedicated to helping individuals and families find suitable life partners. We bring together profiles of Maharashtrian brides and grooms from Hindu communities, including GSB, Maratha, Brahmin and other Hindu castes.": "Apex Bhagya is a matrimonial service dedicated to helping individuals and families find suitable life partners. We bring together profiles of Maharashtrian brides and grooms from Hindu communities, including GSB, Maratha, Brahmin and other Hindu castes.",
   "About": "About",
   "Read More": "Read More",
   "Mobile:": "Mobile:",

@@ -10,3 +10,12 @@
   .hero-banner-whatsapp { left: 25.5%; top: 72.35%; width: 67%; height: 4.4%; }
   .hero-banner-email { left: 8.5%; top: 80.55%; width: 84%; height: 5.3%; }
 }
+/* Marathi artwork uses its own measured action regions. */
+.hero-banner-wrapper[data-language='mr'] .hero-banner-register { left: 52.57%; top: 84.91%; width: 21.11%; height: 5.74%; }
+.hero-banner-wrapper[data-language='mr'] .hero-banner-whatsapp { left: 51.55%; top: 67.8%; width: 29.3%; height: 5.85%; }
+.hero-banner-wrapper[data-language='mr'] .hero-banner-email { left: 42.5%; top: 77.5%; width: 41.7%; height: 5.1%; }
+@media (max-width: 767px) {
+  .hero-banner-wrapper[data-language='mr'] .hero-banner-register { left: 18.7%; top: 87.92%; width: 62.4%; height: 5.33%; }
+  .hero-banner-wrapper[data-language='mr'] .hero-banner-whatsapp { left: 25.5%; top: 72.35%; width: 67%; height: 4.4%; }
+  .hero-banner-wrapper[data-language='mr'] .hero-banner-email { left: 8.5%; top: 80.55%; width: 84%; height: 5.3%; }
+}

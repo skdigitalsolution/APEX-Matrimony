@@ -34,7 +34,6 @@ function withMeta(html: string, path: string) {
     tags.push(`<meta data-seo property="og:image" content="${escapeHtml(image)}" />`, `<meta data-seo property="og:image:width" content="1200" />`, `<meta data-seo property="og:image:height" content="630" />`, `<meta data-seo property="og:image:alt" content="Apex Bhagya matrimonial services" />`, `<meta data-seo name="twitter:image" content="${escapeHtml(image)}" />`)
   }
   if (path === '') {
-    tags.push(`<link data-seo rel="preload" as="image" href="${asset('images/hero/apex-mobile.webp')}" media="(max-width: 767px)" fetchpriority="high" />`, `<link data-seo rel="preload" as="image" href="${asset('images/hero/apex-desktop.webp')}" media="(min-width: 768px)" fetchpriority="high" />`)
     const organization = { '@context': 'https://schema.org', '@type': 'Organization', name: clientConfig.businessName, telephone: '+91 9969324544', ...(site ? { url: site.href, logo: new URL(clientConfig.logo!.src, site).href } : {}) }
     tags.push(`<script data-seo type="application/ld+json">${JSON.stringify(organization).replaceAll('<', '\\u003c')}</script>`)
   }

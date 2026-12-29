@@ -1,4 +1,5 @@
-﻿import { Link } from 'react-router-dom'
+﻿import { useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { homeContent } from '../../data/home'
 import { useLanguage } from '../../i18n/useLanguage'
 import { assetUrl } from '../../utils/assetUrl'
@@ -7,10 +8,22 @@ import './HomeHero.css'
 function ResponsiveHeroBanner() {
   const { language } = useLanguage()
   const marathi = language === 'mr'
-  return <div className="hero-banner-wrapper">
+  const suffix = marathi ? '-mr' : ''
+  useEffect(() => {
+    // Warm the other language for the current viewport without downloading both sizes.
+    const viewport = window.matchMedia('(max-width: 767px)')
+    const preload = () => {
+      const image = new Image()
+      image.src = assetUrl(`images/hero/apex-${viewport.matches ? 'mobile' : 'desktop'}${marathi ? '' : '-mr'}.webp`)
+    }
+    const timer = window.setTimeout(preload, 1000)
+    viewport.addEventListener('change', preload)
+    return () => { window.clearTimeout(timer); viewport.removeEventListener('change', preload) }
+  }, [marathi])
+  return <div className="hero-banner-wrapper" data-language={language}>
     <picture>
-      <source media="(max-width: 767px)" srcSet={assetUrl('images/hero/apex-mobile.webp')} width="941" height="1672" />
-      <img className="hero-banner" src={assetUrl('images/hero/apex-desktop.webp')} width="1672" height="941" loading="eager" fetchPriority="high" alt={marathi ? 'Apex Bhagya: मोफत विवाह नोंदणी. आपली माहिती WhatsApp किंवा ईमेलद्वारे पाठवा.' : 'Apex Bhagya: free matrimonial registration. Send your biodata by WhatsApp or email.'} />
+      <source media="(max-width: 767px)" srcSet={assetUrl(`images/hero/apex-mobile${suffix}.webp`)} width="941" height="1672" />
+      <img className="hero-banner" src={assetUrl(`images/hero/apex-desktop${suffix}.webp`)} width="1672" height="941" loading="eager" fetchPriority="high" alt={marathi ? 'Apex Bhagya: मोफत विवाह नोंदणी. आपली माहिती WhatsApp किंवा ईमेलद्वारे पाठवा.' : 'Apex Bhagya: free matrimonial registration. Send your biodata by WhatsApp or email.'} />
     </picture>
     <Link className="hero-banner-action hero-banner-register" to="/enquiry" aria-label={marathi ? 'मोफत नोंदणी करा' : 'Register for free'} />
     <a className="hero-banner-action hero-banner-whatsapp" href="https://wa.me/919969324544" aria-label={marathi ? 'WhatsApp वर संपर्क साधा' : 'Contact us on WhatsApp'} />

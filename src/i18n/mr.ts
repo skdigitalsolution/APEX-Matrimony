@@ -11,7 +11,7 @@ export const mr: Record<string, string> = {
   "Thank You!": "मनःपूर्वक धन्यवाद!",
   "SUPER DHAMAKA 2027 ✦ FREE MATRIMONIAL REGISTRATION ↗": "विवाह महाधमाका २०२७ ✦ मोफत विवाह नोंदणी ↗",
   "Our matrimonial services support brides and grooms seeking a first marriage, as well as widows, widowers and divorced individuals seeking remarriage, with or without children.": "आमची विवाह जुळवणी सेवा प्रथम विवाहासाठी इच्छुक वधू-वरांसोबतच विधवा, विधुर आणि घटस्फोटित व्यक्तींना पुनर्विवाहासाठी उपलब्ध आहे. मुलांसह किंवा मुलांशिवाय असलेल्या व्यक्तीही या सेवेसाठी संपर्क साधू शकतात.",
-  "Apex Bhagya is a matrimonial service dedicated to helping individuals and families find suitable life partners. We bring together profiles of Maharashtrian brides and grooms from Hindu communities, including GSB, Maratha and Brahmin communities.": "एपेक्स भाग्य हे विवाह जुळवणी सेवा प्रदान करणारे वधू-वर सूचक केंद्र आहे. हिंदू समाजातील जीएसबी (गौड सारस्वत ब्राह्मण), मराठा तसेच सर्व ब्राह्मण समाजातील महाराष्ट्रीयन वधू-वरांची स्थळे आमच्याकडे उपलब्ध आहेत.",
+  "Apex Bhagya is a matrimonial service dedicated to helping individuals and families find suitable life partners. We bring together profiles of Maharashtrian brides and grooms from Hindu communities, including GSB, Maratha, Brahmin and other Hindu castes.": "एपेक्स भाग्य हे विवाह जुळवणी सेवा प्रदान करणारे वधू-वर सूचक केंद्र आहे. हिंदू समाजातील जीएसबी (गौड सारस्वत ब्राह्मण), मराठा, ब्राह्मण तसेच इतर हिंदू जातींतील महाराष्ट्रीयन वधू-वरांची स्थळे आमच्याकडे उपलब्ध आहेत.",
   "About": "आमच्याविषयी",
   "Read More": "अधिक जाणून घ्या",
   "Mobile:": "मोबाईल:",
