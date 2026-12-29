@@ -19,6 +19,19 @@ import { prepareKundli, kundliErrors, type KundliUpload } from '../../utils/kund
 import { KundliUploadField } from './KundliUploadField'
 import './enquiry.css'
 
+type ValidationIssue = { field: string; message: string }
+
+function uniqueValidationIssues(issues: { path: PropertyKey[]; message: string }[]): ValidationIssue[] {
+  const byField = new Map<string, ValidationIssue>()
+  for (const issue of issues) {
+    const field = issue.path.map(String).join('.')
+    if (!field) continue
+    const current = byField.get(field)
+    if (!current || issue.message === 'This field is required.') byField.set(field, { field, message: issue.message })
+  }
+  return [...byField.values()]
+}
+
 export default function Enquiry() {
   const { language, t } = useLanguage()
   const navigate = useNavigate()
@@ -48,7 +61,7 @@ export default function Enquiry() {
   const emailReady = submittedSignature === signature
   usePageMeta(enquiryPageContent.meta)
   const focusHeading = () => requestAnimationFrame(() => titleRef.current?.focus())
-  const [validationIssues, setValidationIssues] = useState<{ field: string; message: string }[]>([])
+  const [validationIssues, setValidationIssues] = useState<ValidationIssue[]>([])
   function focusInvalid(field: string) {
     requestAnimationFrame(() => requestAnimationFrame(() => {
       const input = document.querySelector<HTMLElement>(`[name="${field}"], #biodata-${field}`)
@@ -63,7 +76,7 @@ export default function Enquiry() {
       const result = biodataSchema.safeParse(getValues())
       if (!result.success) {
         clearErrors()
-        const issues = result.error.issues.map(issue => ({ field: String(issue.path[0]), message: issue.message }))
+        const issues = uniqueValidationIssues(result.error.issues)
         issues.forEach(issue => setError(issue.field, { type: 'validation', message: issue.message }))
         setValidationIssues(issues)
         const first = issues[0].field
@@ -81,7 +94,7 @@ export default function Enquiry() {
     if (!await trigger(names, { shouldFocus: true })) {
       const result = biodataSchema.safeParse(getValues())
       if (!result.success) {
-        const issues = result.error.issues.filter(issue => names.includes(String(issue.path[0]))).map(issue => ({ field: String(issue.path[0]), message: issue.message }))
+        const issues = uniqueValidationIssues(result.error.issues.filter(issue => names.includes(String(issue.path[0]))))
         setValidationIssues(issues)
         if (issues[0]) focusInvalid(issues[0].field)
       }
@@ -180,7 +193,7 @@ export default function Enquiry() {
       <div className="enquiry-mobile-progress" role="progressbar" aria-label={t('Enquiry progress')} aria-valuemin={1} aria-valuemax={7} aria-valuenow={step + 1}><span style={{ width: `${(step + 1) / 7 * 100}%` }} /></div>
       <form className="biodata-form" noValidate onSubmit={event => { event.preventDefault(); void next() }} aria-label={t('Matrimonial biodata form')}>
         <div className="biodata-step-heading"><p className="eyebrow">{t('Step')} {step + 1} / 7</p><h2 ref={titleRef} tabIndex={-1}>{t(review ? 'Complete biodata preview' : stepTitles[step])}</h2></div>
-        {!review && validationIssues.length > 0 && <ul className="biodata-validation-summary" aria-live="polite" style={{ visibility: visibleValidationIssues.length ? 'visible' : 'hidden' }}>{validationIssues.map((issue, index) => <li key={index} style={{ visibility: errors[issue.field] ? 'visible' : 'hidden' }}>{t(biodataFields.flat().find(field => field.name === issue.field)?.label ?? 'Photo and declaration')}: {t(String(errors[issue.field]?.message ?? issue.message))}</li>)}</ul>}
+        {!review && validationIssues.length > 0 && <ul className="biodata-validation-summary" aria-live="polite" aria-hidden={visibleValidationIssues.length === 0} style={{ visibility: visibleValidationIssues.length ? 'visible' : 'hidden' }}>{validationIssues.map(issue => <li key={issue.field} aria-hidden={!errors[issue.field]} style={{ visibility: errors[issue.field] ? 'visible' : 'hidden' }}>{t(biodataFields.flat().find(field => field.name === issue.field)?.label ?? 'Photo and declaration')}: {t(String(errors[issue.field]?.message ?? issue.message))}</li>)}</ul>}
         {!review ? <motion.div key={step} initial={reduced ? false : { opacity: 0.9, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : 0.2 }}>
           {step === 3 && <p className="mb-6 text-secondary">{t('Enter only details you already know. This website does not calculate horoscope information. You may write Unknown or Not applicable in optional text fields.')}</p>}
           {step === 6 && <div className="photo-selection"><label htmlFor="biodata-photo">{t('Photograph')} {t('(optional)')}</label><p id="photo-hint">{t('JPEG, PNG or WebP, up to 3 MB. Included in your preview and submitted PDF. Maximum 6000 pixels per side.')}</p><input ref={photoInput} id="biodata-photo" className="sr-only" tabIndex={-1} type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-hint photo-error" onChange={event => void choosePhoto(event.target.files?.[0])} />{!photo && <button type="button" className="button button-outline mt-4" aria-describedby="photo-hint photo-error" onClick={() => photoInput.current?.click()}>{t('Choose photograph')}</button>}{photo && <><img className="applicant-photo" src={photo} alt={t('Selected applicant photograph')} /><div className="flex flex-wrap gap-3"><button type="button" className="button button-outline" onClick={() => photoInput.current?.click()}>{t('Replace photograph')}</button><button type="button" className="button button-outline" onClick={() => { photoGeneration.current++; setPhoto(null); setPhotoError(''); if (photoInput.current) photoInput.current.value = '' }}>{t('Remove photograph')}</button></div></>}<p id="photo-error" role={photoError ? 'alert' : undefined}>{t(photoError)}</p></div>}
@@ -295,7 +308,7 @@ export default function Enquiry() {
           {emailReady && <p className="mt-3 text-sm" role="status">{t('Enquiry submitted. Your PDF has been downloaded and accepted for email delivery.')}</p>}
           <p role={exportError ? 'alert' : undefined} className="biodata-error mt-4">{t(exportError)}</p>
         </div>}
-        <div className="biodata-actions"><button type="button" className="button button-outline" disabled={step === 0 && !review || busy} onClick={() => { if (review) setReview(false); else setStep(step - 1); focusHeading() }}><ArrowLeft size={18} aria-hidden="true" />{t('Previous')}</button>{!review && <button className="button button-primary" type="submit" disabled={kundliLoading} onPointerDown={event => event.preventDefault()}>{t(step === 6 ? 'Review biodata' : 'Next')}<ArrowRight size={18} aria-hidden="true" /></button>}<button ref={resetTrigger} type="button" className="text-link reset-action" disabled={busy} onClick={() => { setResetOpen(true); resetDialog.current?.showModal() }}>{t('Reset form')}</button></div>
+        <div className="biodata-actions"><button type="button" className="button button-outline" disabled={step === 0 && !review || busy} onClick={() => { setValidationIssues([]); if (review) setReview(false); else setStep(step - 1); focusHeading() }}><ArrowLeft size={18} aria-hidden="true" />{t('Previous')}</button>{!review && <button className="button button-primary" type="submit" disabled={kundliLoading} onPointerDown={event => event.preventDefault()}>{t(step === 6 ? 'Review biodata' : 'Next')}<ArrowRight size={18} aria-hidden="true" /></button>}<button ref={resetTrigger} type="button" className="text-link reset-action" disabled={busy} onClick={() => { setResetOpen(true); resetDialog.current?.showModal() }}>{t('Reset form')}</button></div>
       </form>
       <dialog ref={resetDialog} className="reset-dialog" aria-labelledby="reset-title" onCancel={() => setResetOpen(false)} onClose={() => { setResetOpen(false); resetTrigger.current?.focus() }}>
         {resetOpen && <><h2 id="reset-title">{t('Clear this biodata?')}</h2><p>{t('All entered information and the temporary photograph will be removed. This cannot be undone.')}</p><div className="mt-6 flex flex-wrap gap-3"><button type="button" className="button button-outline" autoFocus onClick={() => resetDialog.current?.close()}>{t('Keep editing')}</button><button type="button" className="button button-primary" onClick={clear}>{t('Clear all information')}</button></div></>}
