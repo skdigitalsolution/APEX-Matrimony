@@ -1,21 +1,16 @@
-﻿.hero-banner-wrapper { position: relative; width: 100%; margin: 0; padding: 0; line-height: 0; }
+﻿.home-hero { background: #fffaf0; text-align: center; }
+.hero-banner-wrapper { position: relative; width: 100%; margin: 0 auto; line-height: 0; }
 .hero-banner { display: block; width: 100%; height: auto; }
 .hero-banner-action { position: absolute; display: block; border-radius: 8px; }
 .hero-banner-action:focus-visible { outline: 3px solid #005fcc; outline-offset: 2px; }
-.hero-banner-register { left: 52.57%; top: 84.91%; width: 21.11%; height: 5.74%; }
-.hero-banner-whatsapp { left: 51.55%; top: 67.8%; width: 29.3%; height: 5.85%; }
-.hero-banner-email { left: 42.5%; top: 77.5%; width: 41.7%; height: 5.1%; }
+.hero-banner-whatsapp { left: 48%; top: 60%; width: 37%; height: 11%; }
+.hero-banner-email { left: 38%; top: 74%; width: 47%; height: 7%; }
+.hero-banner-website { left: 37%; top: 82%; width: 49%; height: 8%; }
+.hero-banner-wrapper[data-language='mr'] .hero-banner-whatsapp { top: 63%; }
+.hero-banner-wrapper[data-language='mr'] .hero-banner-email { top: 76%; }
+.hero-banner-wrapper[data-language='mr'] .hero-banner-website { top: 84%; }
 @media (max-width: 767px) {
-  .hero-banner-register { left: 18.7%; top: 87.92%; width: 62.4%; height: 5.33%; }
-  .hero-banner-whatsapp { left: 25.5%; top: 72.35%; width: 67%; height: 4.4%; }
-  .hero-banner-email { left: 8.5%; top: 80.55%; width: 84%; height: 5.3%; }
-}
-/* Marathi artwork uses its own measured action regions. */
-.hero-banner-wrapper[data-language='mr'] .hero-banner-register { left: 52.57%; top: 84.91%; width: 21.11%; height: 5.74%; }
-.hero-banner-wrapper[data-language='mr'] .hero-banner-whatsapp { left: 51.55%; top: 67.8%; width: 29.3%; height: 5.85%; }
-.hero-banner-wrapper[data-language='mr'] .hero-banner-email { left: 42.5%; top: 77.5%; width: 41.7%; height: 5.1%; }
-@media (max-width: 767px) {
-  .hero-banner-wrapper[data-language='mr'] .hero-banner-register { left: 18.7%; top: 87.92%; width: 62.4%; height: 5.33%; }
-  .hero-banner-wrapper[data-language='mr'] .hero-banner-whatsapp { left: 25.5%; top: 72.35%; width: 67%; height: 4.4%; }
-  .hero-banner-wrapper[data-language='mr'] .hero-banner-email { left: 8.5%; top: 80.55%; width: 84%; height: 5.3%; }
+  .hero-banner-whatsapp, .hero-banner-wrapper[data-language='mr'] .hero-banner-whatsapp { left: 20%; top: 70%; width: 77%; height: 9%; }
+  .hero-banner-email, .hero-banner-wrapper[data-language='mr'] .hero-banner-email { left: 4%; top: 80%; width: 92%; height: 9%; }
+  .hero-banner-website, .hero-banner-wrapper[data-language='mr'] .hero-banner-website { left: 4%; top: 89%; width: 92%; height: 6%; }
 }
