@@ -1,0 +1,4 @@
+﻿.footer-social { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+.footer-social a { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 1px solid var(--color-gold); border-radius: 50%; color: var(--color-gold); transition: background-color .2s ease, color .2s ease, transform .2s ease; }
+.footer-social a:hover { background: var(--color-gold); color: var(--color-deep); transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .footer-social a { transition: none; } .footer-social a:hover { transform: none; } }
