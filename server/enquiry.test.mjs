@@ -10,7 +10,8 @@ const env = { RESEND_API_KEY: 'test-secret', ENQUIRY_FROM: 'Enquiries <test@exam
 const fixturePdf = await PDFDocument.create()
 fixturePdf.addPage().drawText('TEST FIXTURE ONLY')
 const pdf = Buffer.from(await fixturePdf.save()).toString('base64')
-const valid = { applicantName: 'Applicant Name', formFilledBy: 'Roshan Pawar', relationship: 'Father', relationshipOther: '', declaration: true, sharingConsent: true, language: 'en', pdf }
+const sections = Array.from({ length: 7 }, (_, index) => ({ title: `Section ${index + 1}`, rows: [{ label: `Field ${index + 1}`, value: `Value ${index + 1}` }] }))
+const valid = { applicantName: 'Applicant Name', formFilledBy: 'Roshan Pawar', relationship: 'Father', relationshipOther: '', declaration: true, sharingConsent: true, language: 'en', sections, pdf }
 
 async function fixture(t, options = {}) {
   const calls = []
@@ -38,6 +39,7 @@ test('sends the exact PDF to the configured owner with applicant filename and fi
   assert.equal(calls[0].body.attachments[0].filename, 'Applicant Name_Matrimonial_Enquiry.pdf')
   assert.equal(calls[0].body.attachments[0].content, pdf)
   assert.match(calls[0].body.text, /Form Filled By: Roshan Pawar\nRelationship: Father/)
+  for (let i = 1; i <= 7; i++) assert.match(calls[0].body.text, new RegExp(`Section ${i}\\nField ${i}: Value ${i}`))
   assert.equal(calls[0].headers['Idempotency-Key'], 'test-enquiry-request-1234')
 })
 
@@ -84,5 +86,34 @@ test('emails a combined biodata and Kundli PDF unchanged and rejects corrupted P
   assert.equal((await PDFDocument.load(Buffer.from(calls[0].body.attachments[0].content, 'base64'))).getPageCount(), 4)
   assert.equal((await post({ ...valid, pdf: Buffer.from('%PDF-1.7\ncorrupted\n%%EOF').toString('base64') })).status, 400)
   assert.equal(calls.length, 1)
+})
+
+test('SMTP sends the PDF to the configured recipient and deduplicates retries', async t => {
+  const messages = []
+  const { post } = await fixture(t, {
+    env: { ...env, ENQUIRY_TRANSPORT: 'smtp', SMTP_USER: 'sender@example.test', SMTP_PASSWORD: 'test-only' },
+    smtpSend: async message => { messages.push(message) },
+  })
+  assert.equal((await post()).status, 200)
+  assert.equal((await post()).status, 200)
+  assert.equal(messages.length, 1)
+  assert.equal(messages[0].to, clientConfig.email)
+  assert.deepEqual(messages[0].attachments[0].content, Buffer.from(pdf, 'base64'))
+})
+
+test('SMTP failures do not report success', async t => {
+  const { post } = await fixture(t, {
+    env: { ...env, ENQUIRY_TRANSPORT: 'smtp', SMTP_USER: 'sender@example.test', SMTP_PASSWORD: 'test-only' },
+    smtpSend: async () => { throw new Error('unavailable') },
+  })
+  assert.equal((await post()).status, 502)
+})
+
+test('rejects missing or malformed email sections', async t => {
+  const { post, calls } = await fixture(t)
+  for (const value of [undefined, [], [{ title: 'x', rows: [] }], sections.map(section => ({ ...section, rows: [{ label: 'x', value: 'a\u0000b' }] }))]) {
+    assert.equal((await post({ ...valid, sections: value })).status, 400)
+  }
+  assert.equal(calls.length, 0)
 })
  

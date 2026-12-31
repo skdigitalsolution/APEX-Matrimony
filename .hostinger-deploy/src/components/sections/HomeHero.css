@@ -1,0 +1,16 @@
+﻿.home-hero { background: #fffaf0; text-align: center; }
+.hero-banner-wrapper { position: relative; width: 100%; margin: 0 auto; line-height: 0; }
+.hero-banner { display: block; width: 100%; height: auto; }
+.hero-banner-action { position: absolute; display: block; border-radius: 8px; }
+.hero-banner-action:focus-visible { outline: 3px solid #005fcc; outline-offset: 2px; }
+.hero-banner-whatsapp { left: 48%; top: 60%; width: 37%; height: 11%; }
+.hero-banner-email { left: 38%; top: 74%; width: 47%; height: 7%; }
+.hero-banner-website { left: 37%; top: 82%; width: 49%; height: 8%; }
+.hero-banner-wrapper[data-language='mr'] .hero-banner-whatsapp { top: 63%; }
+.hero-banner-wrapper[data-language='mr'] .hero-banner-email { top: 76%; }
+.hero-banner-wrapper[data-language='mr'] .hero-banner-website { top: 84%; }
+@media (max-width: 767px) {
+  .hero-banner-whatsapp, .hero-banner-wrapper[data-language='mr'] .hero-banner-whatsapp { left: 20%; top: 70%; width: 77%; height: 9%; }
+  .hero-banner-email, .hero-banner-wrapper[data-language='mr'] .hero-banner-email { left: 4%; top: 80%; width: 92%; height: 9%; }
+  .hero-banner-website, .hero-banner-wrapper[data-language='mr'] .hero-banner-website { left: 4%; top: 89%; width: 92%; height: 6%; }
+}

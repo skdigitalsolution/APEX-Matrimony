@@ -1,0 +1,6 @@
+﻿@font-face { font-family: 'Great Vibes'; src: url('../../assets/fonts/GreatVibes-Regular.ttf') format('truetype'); font-display: swap; }
+.brand-signature { display: inline-flex; position: relative; flex-direction: column; align-items: center; max-width: 100%; padding: 8px 20px 7px; border-radius: 7px; background: transparent; line-height: 1.15; }
+.brand-signature-text { font-family: 'Great Vibes', cursive; font-size: clamp(28px, 3.6vw, 52px); font-weight: 400; letter-spacing: 0; text-transform: none; white-space: nowrap; color: #e8c76a; background: linear-gradient(110deg, #b8860b 0%, #e8c76a 30%, #fff0a3 50%, #d4af37 75%, #a67c00 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.brand-signature-underline { display: block; width: 85%; height: 10px; overflow: visible; }
+
+.brand-signature[lang="mr"] .brand-signature-text { font-family: var(--font-marathi); font-size: clamp(26px, 3vw, 42px); line-height: 1.4; }

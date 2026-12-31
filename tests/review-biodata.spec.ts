@@ -6,7 +6,7 @@ for (const language of ['en','mr'] as const) for (const mobile of [false,true]) 
  test(`review latest inputs, date, consent and PDF ${language} ${mobile ? 'touch' : 'desktop'}`, async ({browser}) => {
   const context=await browser.newContext({ viewport:{width:mobile?390:1440,height:960}, hasTouch:mobile, isMobile:mobile, reducedMotion:'no-preference' });
   const page=await context.newPage();
-  const submissions: { body: Record<string, string>; key: string | undefined }[]=[];
+  const submissions: { body: { pdf: string; sections: { title: string; rows: { label: string; value: string }[] }[] }; key: string | undefined }[]=[];
   await page.route('**/api/enquiry', async route=>{
     submissions.push({body:route.request().postDataJSON(),key:route.request().headers()['idempotency-key']});
     await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({accepted:submissions.length>1})});
@@ -74,15 +74,15 @@ for (const language of ['en','mr'] as const) for (const mobile of [false,true]) 
   expect(download.suggestedFilename()).toBe(`${name}_Matrimonial_Enquiry.pdf`);
   await download.saveAs(pdfPath);
   expect(readFileSync(pdfPath).toString('latin1').match(/\/Type \/Page\b/g)).toHaveLength(2);
-  await expect(page.getByRole('status')).toBeVisible();
+  await expect(page).toHaveURL(/\/thank-you$/);
   expect(submissions).toHaveLength(2);
   expect(submissions[1]).toEqual(submissions[0]);
   expect(submissions[1].body).toMatchObject({applicantName:name,formFilledBy:'Roshan Pawar',relationship:'Father',relationshipOther:''});
+  expect(submissions[1].body.sections).toHaveLength(7);
+  const values = submissions[1].body.sections.flatMap(section => section.rows.map(row => row.value));
+  expect(values).toEqual(expect.arrayContaining([name, 'Synthetic location', '9876543210', 'Roshan Pawar']));
   expect(Buffer.from(submissions[1].body.pdf,'base64')).toEqual(readFileSync(pdfPath));
-  await expect(emailSubmit).toBeDisabled();
   await page.screenshot({path:`artifacts/email-enquiry-${language}-${mobile?'touch':'desktop'}.png`,fullPage:true});
-  await page.locator('input[name="sharingConsent"]').uncheck();
-  await expect(emailSubmit).toBeDisabled();
   expect(errors).toEqual([]);
   await context.close();
  });

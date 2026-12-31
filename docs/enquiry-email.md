@@ -1,5 +1,19 @@
 # Automatic matrimonial enquiry email
 
+## Hostinger deployment
+
+The application can serve the built site and `/api/enquiry` together using
+`npm start` on Node 22 or newer. Set `ENQUIRY_TRANSPORT=smtp`, `SMTP_USER`,
+`SMTP_PASSWORD`, `ENQUIRY_FROM`, and `ENQUIRY_ORIGIN` as private server
+environment variables. For Hostinger mail, use the mailbox as `SMTP_USER` and
+`ENQUIRY_FROM`; SMTP uses `smtp.hostinger.com` with implicit TLS on port 465.
+`ENQUIRY_ORIGIN` accepts a comma-separated list of exact allowed HTTPS origins.
+The PDF recipient remains `clientConfig.email`.
+
+SMTP retry deduplication is held in process memory for 24 hours; a process restart
+or an ambiguous SMTP timeout can still result in duplicate mail. SMTP acceptance
+does not prove inbox delivery. Keep secrets out of source control and the client.
+
 The Submit button sends the generated PDF to `POST /api/enquiry`. The server emails
 the attachment to `clientConfig.email` in `src/config/client.ts`. The browser cannot
 choose the recipient. The applicant's `fullName` supplies both the download and

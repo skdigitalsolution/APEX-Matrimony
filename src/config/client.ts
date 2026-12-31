@@ -11,7 +11,7 @@ export const clientConfig = {
   } as { src: string; lightSrc?: string; alt: string; width: number; height: number } | null,
   phone: '9969324544' as string | null,
   whatsapp: null as string | null, // International digits only, without + or spaces.
-  email: 'wakadevinash94@gmail.com' as string | null,
+  email: 'info@apexbhagya.com' as string | null,
   additionalEmail: 'apexbhagyavadhuvarsuchak94@gmail.com' as string | null,
   officeAddress: null as string | null,
   openingHours: [] as { days: string; hours: string }[],

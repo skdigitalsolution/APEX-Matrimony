@@ -1,8 +1,8 @@
-import type { BiodataValues } from '../data/biodata'
+import { biodataSections, type BiodataValues } from '../data/biodata'
 import type { Language } from '../i18n/context'
 import { assetUrl } from './assetUrl'
 
-export async function submitBiodata(values: BiodataValues, pdf: Blob, language: Language, submissionId: string) {
+export async function submitBiodata(values: BiodataValues, pdf: Blob, language: Language, submissionId: string, t: <T>(value: T) => T) {
   const content = await new Promise<string>((resolve, reject) => {
     const reader = new FileReader()
     reader.onload = () => resolve(String(reader.result).split(',')[1])
@@ -20,6 +20,7 @@ export async function submitBiodata(values: BiodataValues, pdf: Blob, language: 
       declaration: values.declaration,
       sharingConsent: values.sharingConsent,
       language,
+      sections: biodataSections(values, t, language),
       pdf: content,
     }),
     signal: AbortSignal.timeout(45000),

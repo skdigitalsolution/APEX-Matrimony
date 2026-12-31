@@ -1,0 +1,10 @@
+﻿.home-introduction.section-space { padding-block: clamp(3.5rem, 6vw, 5.5rem); }
+.home-introduction .intro-layout { grid-template-columns: 40fr 60fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.home-introduction .intro-visual { max-width: 400px; }
+.home-introduction .intro-copy { max-width: 42rem; }
+@media (max-width: 767px) { .home-introduction .intro-layout { grid-template-columns: 1fr; gap: 2rem; } .home-introduction .intro-visual { max-width: none; } }
+.home-introduction .intro-copy { min-width: 0; }
+
+.intro-registration { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 1.5rem; padding-left: 1rem; border-left: 2px solid #b58a35; }
+.intro-registration p { color: #800020; font-weight: 700; }
+.intro-registration-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; }

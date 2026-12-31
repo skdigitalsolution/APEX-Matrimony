@@ -158,7 +158,7 @@ export default function Enquiry() {
           submissionAttempt.current = { signature: currentSignature, id: crypto.randomUUID(), pdf: await createBiodataPdf(data, photo, language, t, kundli) }
         }
         const attempt = submissionAttempt.current
-        await submitBiodata(data, attempt.pdf.blob, language, attempt.id)
+        await submitBiodata(data, attempt.pdf.blob, language, attempt.id, t)
         setSubmittedSignature(currentSignature)
         try { saveBiodataPdf(attempt.pdf) } catch { /* Email was accepted even if the local download fails. */ }
         clear()
@@ -302,7 +302,7 @@ export default function Enquiry() {
           {sections.map((section, index) => <section key={index}><div className="biodata-preview-title"><h3>{section.title}</h3><button type="button" className="text-link" disabled={busy} onClick={() => { setReview(false); setStep(index); focusHeading() }}>{t('Edit')}<span className="sr-only"> {section.title}</span></button></div><dl>{section.rows.map(row => <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}</dl></section>)}
           <p className="mt-6">{t('I declare that the information provided is true and accurate to the best of my knowledge.')}</p>
           <p className="mt-6 text-secondary">{t('Submit emails your biodata PDF automatically to Apex Bhagya and downloads a copy for you.')}</p>
-          <label className="biodata-checkbox mt-6"><input type="checkbox" {...register('sharingConsent')} disabled={busy} />{t('I consent to emailing my biodata PDF, the form filler’s name and relationship to Apex Bhagya after reviewing them.')}</label>
+          <label className="biodata-checkbox mt-6"><input type="checkbox" {...register('sharingConsent')} disabled={busy} />{language === 'mr' ? 'तपासणीनंतर माझी सर्व नोंदवलेली माहिती आणि माहितीपत्रकाची पीडीएफ ईमेलद्वारे एपेक्स भाग्यला पाठवण्यास मी संमती देत आहे.' : 'I consent to emailing all my entered details and my biodata PDF to Apex Bhagya after reviewing them.'}</label>
           <div className="mt-6 flex flex-wrap gap-4"><button type="button" className="button button-primary" disabled={busy || emailReady || !values.sharingConsent || !enquiryEmail} onClick={() => void submitEmail()}>{t(busy ? 'Submitting…' : 'Submit')}</button></div>
           {enquiryEmail && <p className="mt-3 text-sm">{t('Enquiry email')}: <a className="text-link" href={`mailto:${enquiryEmail}`}>{enquiryEmail}</a></p>}
           {emailReady && <p className="mt-3 text-sm" role="status">{t('Enquiry submitted. Your PDF has been downloaded and accepted for email delivery.')}</p>}

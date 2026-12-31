@@ -1,0 +1,8 @@
+﻿.thank-you { background: #fff8ed; padding: clamp(3rem, 7vw, 7rem) 1.25rem; text-align: center; }
+.thank-you-card { max-width: 720px; margin: auto; padding: clamp(2rem, 5vw, 4.5rem) 1.5rem; border: 1px solid #b58a35; background: #fffdf8; }
+.thank-you-check { display: flex; align-items: center; justify-content: center; width: 76px; height: 76px; margin: 2rem auto 1.5rem; border: 2px solid #b58a35; border-radius: 50%; color: #b58a35; }
+.thank-you h1 { color: #650018; }
+.thank-you-lead { margin: 1rem auto 0; color: #800020; font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 600; }
+.thank-you-copy { max-width: 34rem; margin: 1.25rem auto 0; line-height: 1.7; }
+.thank-you-ornament { display: flex; justify-content: center; align-items: center; gap: .75rem; margin-top: 1.5rem; color: #b58a35; }
+.thank-you-ornament span { width: 40px; height: 1px; background: currentColor; }
